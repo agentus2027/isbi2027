@@ -380,6 +380,13 @@ details.more[open] summary::before{content:"\2212"}
 .reg-in .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .reg-in .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .reg-in .btn.ghost:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.isbi{max-width:var(--maxw);margin:clamp(56px,7vw,88px) auto 0;padding:0 var(--pad)}
+.isbi-in{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,36px);border-radius:28px;background:#fff;border:1px solid var(--line,#DCE8F2);box-shadow:0 18px 40px -26px rgba(14,60,110,.35)}
+.isbi-in img{width:clamp(120px,16vw,170px);height:auto;flex:none}
+.isbi-in .t{flex:1 1 260px}
+.isbi-in .t small{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.isbi-in h2{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.02em}
+.isbi-in p{color:var(--muted);margin-top:6px;font-size:.95rem;font-family:inherit;letter-spacing:0}
 footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 .foot .brand{font-size:.98rem}
@@ -796,7 +803,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
           <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
           <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
           <li><span class="d">Apr 2027</span><span class="m">Results announced</span></li>
-          <li><span class="d">25–28 May 2027</span><span class="m">Challenge session at ISBI 2027</span></li>
+          <li><span class="d">25–28 May 2027</span><span class="m">Challenge session at ISBI 2027, Lausanne</span></li>
         </ol>
       </div>
       <div class="card panel" id="team">
@@ -828,6 +835,18 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   </div>
 </section>
 </main>
+
+<section class="isbi" aria-label="IEEE ISBI 2027">
+  <div class="isbi-in">
+    <a href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener"><img src="assets/isbi2027_logo.png" alt="IEEE International Symposium on Biomedical Imaging (ISBI) logo" width="170" height="119" loading="lazy"></a>
+    <div class="t">
+      <small>A challenge at</small>
+      <h2>IEEE ISBI 2027</h2>
+      <p>Lausanne, Switzerland · 25–28 May 2027 · SwissTech Convention Center, EPFL</p>
+    </div>
+    <a class="btn" href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener">ISBI 2027 website <svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+</section>
 
 <div class="reg">
   <div class="reg-in">
