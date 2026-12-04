@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F3F9FD">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AgentUS 2027 · Agent-Based Multimodal Learning for Ultrasound Analysis">
-<meta property="og:description" content="One ultrasound agent, 26 image tasks plus video and 3D, built on the M2-US dataset. IEEE ISBI 2027 challenge.">
+<meta property="og:description" content="One ultrasound agent, 26 image tasks plus video and 3D. IEEE ISBI 2027 challenge.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -474,7 +474,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         <span><b>Training data · 10 Dec 2026</b><small>with the baseline <span id="countdown"></span></small></span>
       </div>
       <div class="btns">
-        <a class="btn" href="https://zenodo.org/records/23558392" target="_blank" rel="noopener">Get the data <svg class="ic"><use href="#i-ext"/></svg></a>
+        <span class="btn off" role="link" aria-disabled="true" title="Download link on 10 December 2026">Data · 10 Dec</span>
         <span class="btn off" role="link" aria-disabled="true" title="Registration on Codabench opens soon">Register · soon</span>
       </div>
     </div>
@@ -496,17 +496,17 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         </g>
         <g fill="#7CC3E6"><circle cx="30" cy="300" r="5"/><circle cx="622" cy="210" r="6"/><circle cx="600" cy="380" r="4"/><circle cx="60" cy="520" r="7" fill-opacity=".6"/><circle cx="520" cy="20" r="4"/></g>
         <!-- splayed fans: one probe, many ultrasound domains -->
-        <!-- left: fetal head (HC18, CC BY 4.0) -->
+        <!-- left fan -->
         <g transform="translate(320 46) rotate(36) scale(.98)">
           <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="9" filter="url(#sh)"/>
           <g clip-path="url(#fanC)"><image href="assets/us_fetal_head.jpg" x="-306" y="26" width="488" height="330" preserveAspectRatio="none"/></g>
         </g>
-        <!-- right: fetal plane (FETAL_PLANES_DB, CC BY 4.0) -->
+        <!-- right fan -->
         <g transform="translate(320 46) rotate(-36) scale(.98)">
           <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="9" filter="url(#sh)"/>
           <g clip-path="url(#fanC)"><image href="assets/us_fetal_plane_a.jpg" x="-173" y="42" width="486" height="335" preserveAspectRatio="none"/></g>
         </g>
-        <!-- front: breast (BUS-BRA, CC BY 4.0) with its real reference contour -->
+        <!-- front fan -->
         <g transform="translate(320 46) scale(1.2)">
           <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="8" filter="url(#sh)"/>
           <g clip-path="url(#fanC)">
@@ -653,7 +653,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
               <image href="assets/us_breast.jpg" width="512" height="423"/>
               <path d="M240 218 L235 211 L230 195 L224 189 L195 179 L187 180 L181 183 L177 195 L160 207 L150 208 L144 212 L141 220 L144 227 L144 237 L147 242 L151 242 L157 247 L164 249 L176 249 L192 244 L206 245 L224 242 L229 239 L241 226Z" fill="#3FE6CC" fill-opacity=".3" stroke="#6FFBE4" stroke-width="1.4" stroke-linejoin="round"/>
             </svg>
-            <figcaption class="cc"><b>CC BY 4.0</b>BUS-BRA</figcaption>
+            <figcaption class="cc"><b>CC BY 4.0</b></figcaption>
           </figure>
           <div class="fchips">
             <span class="fchip"><i><svg class="ic"><use href="#i-check"/></svg></i>Lesion present</span>
@@ -681,7 +681,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <h2>Tasks</h2>
     </div>
     <div class="organs">
-      <article class="card organ big"><figure class="thumb"><img src="assets/us_psfhs.jpg" alt="Intrapartum ultrasound, PSFHS dataset" loading="lazy"><figcaption>PSFHS · CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LMK 2</span></p><p class="img">22,590 training images</p></article>
+      <article class="card organ big"><figure class="thumb"><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><figcaption>CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LMK 2</span></p><p class="img">22,590 training images</p></article>
       <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,245 training images</p></article>
       <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">3,650 training images</p></article>
       <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">5,093 training images</p></article>
@@ -693,17 +693,6 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <article class="card organ ext"><span class="oi"><svg class="ic"><use href="#o-echo"/></svg></span><h3>Echo video &amp; 3D</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t vid">VIDEO 2</span><span class="t vol">3D</span></p><p class="img">Cardiac extensions</p></article>
     </div>
 
-    <details class="more">
-      <summary>All task IDs</summary>
-      <div class="card idlist">
-        <p><b>Maternal-fetal</b><br><code>head_symphysis_multi</code> <code>fetal_head</code> <code>lung</code> <code>fetal_heart</code> <code>fetal_abdomen_multi</code> <code>fetal_head_pos_cls</code> <code>fetal_sacral_pos_cls</code> <code>fetal_plane_cls</code> <code>lung_2cls</code> <code>IUGC</code> <code>fetal_femur</code></p>
-        <p><b>Uterus &amp; cervix</b><br><code>cervix_multi</code> <code>cervix</code> <code>ovary_tumor</code> <code>uterine_fibroid_det</code> <code>FUGC</code></p>
-        <p><b>Breast</b><br><code>breast_lesion</code> <code>breast_3cls</code> <code>breast_2cls</code></p>
-        <p><b>Thyroid</b><br><code>thyroid_nodule</code> <code>thyroid_nodule_det</code></p>
-        <p><b>Heart · Vascular · Lung · Liver · Abdominal</b><br><code>cardiac_multi</code> <code>carotid_artery</code> <code>lung_disease_3cls</code> <code>liver_lesion_2cls</code> <code>organ_cls</code></p>
-        <p><b>Video &amp; 3D</b> (provisional IDs)<br><code>seg_camus_heart_video</code> <code>cls_echocardiogram_video</code> <code>seg_3d_tee</code></p>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -712,25 +701,22 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Data</h2>
-      <p class="lead"><i>M2-US: A Large-scale Multi-domain and Multi-task Ultrasound Image Dataset</i>, released on Zenodo, with images from 12 countries.</p>
+      <p class="lead">A large multi-domain ultrasound dataset with images from 12 countries. Download link on 10 December 2026.</p>
     </div>
 
     <div class="splits">
       <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
       <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
-      <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>21,310</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
+      <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>Hidden</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
     </div>
 
     <div class="strip">
-      <figure><img src="assets/us_breast.jpg" alt="Breast ultrasound with a lesion" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Breast</b>BUS-BRA</figcaption></figure>
-      <figure><img src="assets/us_fetal_head.jpg" alt="Fetal head ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal head</b>HC18</figcaption></figure>
-      <figure><img src="assets/us_fetal_plane_a.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b>FETAL_PLANES_DB</figcaption></figure>
-      <figure><img src="assets/us_psfhs.jpg" alt="Intrapartum ultrasound of pubic symphysis and fetal head" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Pubic symphysis</b>PSFHS</figcaption></figure>
-      <figure><img src="assets/us_fetal_plane_b.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b>FETAL_PLANES_DB</figcaption></figure>
-      <figure><img src="assets/us_carotid.jpg" alt="Common carotid artery ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Carotid</b>Common Carotid Artery</figcaption></figure>
-    </div>
-    <div class="dsline" style="justify-content:center">
-      <a class="btn" href="https://zenodo.org/records/23558392" target="_blank" rel="noopener">M2-US on Zenodo <svg class="ic"><use href="#i-ext"/></svg></a>
+      <figure><img src="assets/us_breast.jpg" alt="Breast ultrasound with a lesion" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Breast</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_head.jpg" alt="Fetal head ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal head</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_plane_a.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b></figcaption></figure>
+      <figure><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Pubic symphysis</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_plane_b.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b></figcaption></figure>
+      <figure><img src="assets/us_carotid.jpg" alt="Common carotid artery ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Carotid</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -821,7 +807,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
           <div class="person"><span class="av" aria-hidden="true">RM</span><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
           <div class="person tbd"><span class="av" aria-hidden="true">+</span><div><h4>More organizers</h4><p>To be announced</p></div></div>
         </div>
-        <p class="prev">The organizers previously ran PSFHS (MICCAI 2023), IUGC (MICCAI 2024, 2025), FUGC (ISBI 2025) and FMC-UIA (ISBI 2026).</p>
+        <p class="prev">The organizers have run ultrasound challenges at MICCAI 2023–2025 and ISBI 2025–2026.</p>
       </div>
     </div>
   </div>
@@ -832,38 +818,13 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Licenses and citation</h2>
-      <p class="lead">M2-US combines published datasets; please cite each source you use. M2-US paper and BibTeX <span class="tba">TBA</span></p>
+      <p class="lead">The data combines published datasets. Licenses and the sources to cite come with the data release.</p>
     </div>
     <div class="lic">
-      <span class="pill"><b>CC BY 4.0</b> · 24 sources</span>
-      <span class="pill nc"><b>CC BY-NC-SA 4.0</b> · CAMUS (incl. cardiac_multi)</span>
-      <span class="pill nc"><b>CC BY-NC-ND 4.0</b> · MVSeg2023 3D TEE</span>
-      <span class="pill"><b>License TBA</b> · MMOTU</span>
+      <span class="pill"><b>CC BY 4.0</b> · most sources</span>
+      <span class="pill nc"><b>CC BY-NC</b> · some sources</span>
       <span class="pill"><b>DINOv3 License</b> · baseline weights</span>
     </div>
-    <details class="more" style="text-align:center">
-      <summary>Source references</summary>
-      <ul class="card refs" style="text-align:left">
-        <li><b>PSFHS</b> · <a href="https://doi.org/10.5281/zenodo.7851338">10.5281/zenodo.7851338</a></li>
-        <li><b>HC18</b> · <a href="https://zenodo.org/records/1327317">Zenodo 1327317</a> · <a href="https://doi.org/10.5281/zenodo.1322000">10.5281/zenodo.1322000</a></li>
-        <li><b>Fetal head (FHU)</b> · <a href="https://doi.org/10.5281/zenodo.7757789">10.5281/zenodo.7757789</a></li>
-        <li><b>Common Carotid Artery</b> · <a href="https://doi.org/10.17632/d4xt63mgjm.1">10.17632/d4xt63mgjm.1</a></li>
-        <li><b>FOCUS fetal heart</b> · <a href="https://doi.org/10.5281/zenodo.14597549">10.5281/zenodo.14597549</a></li>
-        <li><b>FASDUI fetal abdomen</b> · <a href="https://doi.org/10.17632/4gcpm9dsc3.1">10.17632/4gcpm9dsc3.1</a></li>
-        <li><b>MMOTU</b> · <a href="https://doi.org/10.6084/m9.figshare.25058690">10.6084/m9.figshare.25058690</a></li>
-        <li><b>TN3K</b> · <a href="https://doi.org/10.1109/ISBI48211.2021.9434087">10.1109/ISBI48211.2021.9434087</a></li>
-        <li><b>CAMUS</b> · <a href="https://doi.org/10.1109/TMI.2019.2900516">10.1109/TMI.2019.2900516</a></li>
-        <li><b>Lung disease classification</b> · <a href="https://doi.org/10.17632/hb3p34ytvx.2">10.17632/hb3p34ytvx.2</a></li>
-        <li><b>FETAL_PLANES_DB</b> · <a href="https://doi.org/10.5281/zenodo.3904279">10.5281/zenodo.3904279</a></li>
-        <li><b>BUS-BRA</b> · <a href="https://zenodo.org/records/8231412">Zenodo 8231412</a></li>
-        <li><b>BUSI-WHU</b> · <a href="https://doi.org/10.17632/k6cpmwybk3.1">10.17632/k6cpmwybk3.1</a></li>
-        <li><b>HCC / hemangioma</b> · <a href="https://doi.org/10.6084/m9.figshare.29755535">10.6084/m9.figshare.29755535</a></li>
-        <li><b>IUGC</b> · <a href="https://doi.org/10.5281/zenodo.17355569">10.5281/zenodo.17355569</a></li>
-        <li><b>FUGC</b> · <a href="https://doi.org/10.5281/zenodo.16893173">10.5281/zenodo.16893173</a></li>
-        <li><b>MVSeg2023 3D TEE</b> · Carnahan et al., “DeepMitral”, MICCAI 2021 · <a href="https://doi.org/10.1007/978-3-030-87240-3_44">10.1007/978-3-030-87240-3_44</a></li>
-        <li><b>Other sources</b> · <span class="tba">TBA</span></li>
-      </ul>
-    </details>
   </div>
 </section>
 </main>
@@ -872,7 +833,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="reg-in">
     <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baseline: 10 December 2026.</p></div></div>
     <div class="btns">
-      <a class="btn" href="https://zenodo.org/records/23558392" target="_blank" rel="noopener">Get the data <svg class="ic"><use href="#i-ext"/></svg></a>
+      <span class="btn off" role="link" aria-disabled="true" title="Download link on 10 December 2026">Data · 10 Dec</span>
       <a class="btn ghost" href="https://github.com/agentus2027" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>agentus2027</a>
     </div>
   </div>
