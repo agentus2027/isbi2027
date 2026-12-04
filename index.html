@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentUS 2027 · ISBI 2027 Challenge</title>
-<meta name="description" content="AgentUS 2027, an IEEE ISBI 2027 challenge: Agent-Based Multimodal Learning for Ultrasound Analysis. Build one ultrasound agent that picks the right expert tool and writes a faithful clinical report.">
+<meta name="description" content="AgentUS 2027, an IEEE ISBI 2027 challenge: Agent-Based Multimodal Learning for Ultrasound Analysis. Participants build an ultrasound agent that selects the analysis task for a written request, runs it and writes a short report.">
 <meta name="theme-color" content="#F3F9FD">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AgentUS 2027 · Agent-Based Multimodal Learning for Ultrasound Analysis">
@@ -560,8 +560,8 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="how">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">How it works</p>
-      <h2>Request in. <em>Report</em> out.</h2>
+      <h2>How it works</h2>
+      <p class="lead">Each case is an ultrasound image with a written request. The agent selects the task, runs it and writes a short report.</p>
     </div>
 
     <ol class="steps">
@@ -574,11 +574,10 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
             <div class="doc"><i><svg class="ic"><use href="#i-steth"/></svg></i>Clinician request + image</div>
           </div>
         </div>
-        <p>A clinician asks in plain words.</p>
       </li>
       <li class="card step">
         <span class="num">02</span>
-        <h3>Agent picks the tool</h3>
+        <h3>Task selection</h3>
         <div class="ill">
           <div class="tools" aria-label="Tools: segment (selected), classify, detect, measure, video, 3D">
             <span class="tool on"><svg class="ic"><use href="#i-seg"/></svg>Segment</span>
@@ -589,11 +588,10 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
             <span class="tool"><svg class="ic"><use href="#i-3d"/></svg>3D</span>
           </div>
         </div>
-        <p>It works out which analysis is asked for.</p>
       </li>
       <li class="card step">
         <span class="num">03</span>
-        <h3>Expert prediction</h3>
+        <h3>Prediction</h3>
         <div class="ill">
           <svg class="pred" viewBox="0 0 230 172" role="img" aria-label="Breast ultrasound with the predicted lesion outline">
             <defs><clipPath id="c3"><rect width="230" height="172" rx="14"/></clipPath></defs>
@@ -603,11 +601,10 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
             </g>
           </svg>
         </div>
-        <p>The chosen tool outlines the lesion.</p>
       </li>
       <li class="card step">
         <span class="num">04</span>
-        <h3>Clinical report</h3>
+        <h3>Report</h3>
         <div class="ill">
           <div class="rep" aria-hidden="true">
             <b>Breast ultrasound</b>
@@ -618,12 +615,11 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
             <span class="seal"><svg class="ic"><use href="#i-check"/></svg></span>
           </div>
         </div>
-        <p>A short report that states only what it found.</p>
       </li>
     </ol>
     <div class="anyarch">
-      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>Task hidden at test time: infer it from the request</span>
-      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any architecture: LLM, VLM, foundation model or rules</span>
+      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No task ID is given in the final test phase</span>
+      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any architecture: LLM, VLM, foundation model or rule-based</span>
     </div>
   </div>
 </section>
@@ -632,8 +628,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="example">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Worked example</p>
-      <h2>One case, end to end.</h2>
+      <h2>Example</h2>
     </div>
     <div class="card ex">
       <div class="box">
@@ -641,7 +636,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         <p class="big-say"><q>Please outline the lesion in this breast ultrasound image.</q></p>
       </div>
       <div class="box">
-        <p class="lbl"><span class="n">2</span>Routed to</p>
+        <p class="lbl"><span class="n">2</span>Task</p>
         <div class="route">
           <span class="organ-ic"><svg class="ic"><use href="#o-breast"/></svg></span>
           <div>
@@ -651,7 +646,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         </div>
       </div>
       <div class="box">
-        <p class="lbl"><span class="n">3</span>Ground-truth facts <span class="hid"><svg class="ic"><use href="#i-eyeoff"/></svg>hidden at test time</span></p>
+        <p class="lbl"><span class="n">3</span>Reference facts <span class="hid"><svg class="ic"><use href="#i-eyeoff"/></svg>hidden at test time</span></p>
         <div class="facts">
           <figure>
             <svg viewBox="110 150 170 128" role="img" aria-label="Training image with its reference lesion mask outlined">
@@ -669,7 +664,6 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       </div>
       <div class="box report">
         <p class="lbl"><span class="n">4</span>Reference report</p>
-        <div class="rhead"><img src="assets/logo.svg" alt="" width="30" height="30"><b>Clinical report</b><span>generated from the facts</span></div>
         <dl>
           <div><dt>Exam</dt><dd>Breast ultrasound, single 2D image; lesion segmentation.</dd></div>
           <div><dt>Findings</dt><dd>One lesion region is segmented. The segmented region is wider-than-tall.</dd></div>
@@ -684,19 +678,18 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="tasks">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Tasks</p>
-      <h2>26 image tasks. 9 organ groups. <em>Plus video &amp; 3D.</em></h2>
+      <h2>Tasks</h2>
     </div>
     <div class="organs">
-      <article class="card organ big"><figure class="thumb"><img src="assets/us_psfhs.jpg" alt="Intrapartum ultrasound, PSFHS dataset" loading="lazy"><figcaption>PSFHS · CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LANDMARKS 2</span></p><p class="img">22,590 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,245 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">3,650 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">5,093 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-liver"/></svg></span><h3>Liver</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">3,279 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-heart"/></svg></span><h3>Heart</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">1,199 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-vessel"/></svg></span><h3>Vascular</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">659 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-lung"/></svg></span><h3>Lung</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">636 images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-kidney"/></svg></span><h3>Abdominal</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">219 images</p></article>
+      <article class="card organ big"><figure class="thumb"><img src="assets/us_psfhs.jpg" alt="Intrapartum ultrasound, PSFHS dataset" loading="lazy"><figcaption>PSFHS · CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LMK 2</span></p><p class="img">22,590 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,245 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">3,650 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">5,093 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-liver"/></svg></span><h3>Liver</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">3,279 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-heart"/></svg></span><h3>Heart</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">1,199 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-vessel"/></svg></span><h3>Vascular</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">659 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-lung"/></svg></span><h3>Lung</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">636 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-kidney"/></svg></span><h3>Abdominal</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">219 training images</p></article>
       <article class="card organ ext"><span class="oi"><svg class="ic"><use href="#o-echo"/></svg></span><h3>Echo video &amp; 3D</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t vid">VIDEO 2</span><span class="t vol">3D</span></p><p class="img">Cardiac extensions</p></article>
     </div>
 
@@ -718,14 +711,13 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="data">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Data</p>
-      <h2>Built on the <em>M2-US</em> dataset.</h2>
-      <p class="lead"><i>M2-US: A Large-scale Multi-domain and Multi-task Ultrasound Image Dataset</i>, on Zenodo under CC BY 4.0. Images from 12 countries and many devices.</p>
+      <h2>Data</h2>
+      <p class="lead"><i>M2-US: A Large-scale Multi-domain and Multi-task Ultrasound Image Dataset</i>, released on Zenodo, with images from 12 countries.</p>
     </div>
 
     <div class="splits">
-      <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>masks</span><span>facts</span><span>reports</span></p></div></div>
-      <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>masks</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
       <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>21,310</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
     </div>
 
@@ -737,8 +729,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <figure><img src="assets/us_fetal_plane_b.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b>FETAL_PLANES_DB</figcaption></figure>
       <figure><img src="assets/us_carotid.jpg" alt="Common carotid artery ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Carotid</b>Common Carotid Artery</figcaption></figure>
     </div>
-    <div class="dsline">
-      <p class="note">All images shown are from public CC BY 4.0 datasets (training split).</p>
+    <div class="dsline" style="justify-content:center">
       <a class="btn" href="https://zenodo.org/records/23558392" target="_blank" rel="noopener">M2-US on Zenodo <svg class="ic"><use href="#i-ext"/></svg></a>
     </div>
   </div>
@@ -748,14 +739,13 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="evaluation">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Evaluation</p>
-      <h2>Four scores. <em>No hiding.</em></h2>
+      <h2>Evaluation</h2>
     </div>
     <div class="scores">
-      <article class="card score"><span class="k">1</span><span class="si"><svg class="ic"><use href="#i-route"/></svg></span><h3>Routing</h3><p>Did it pick the right tool?</p></article>
-      <article class="card score"><span class="k">2</span><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><h3>Clinical</h3><p>Are the tools accurate, given the right route?</p></article>
-      <article class="card score"><span class="k">3</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Report</h3><p>Is the report correct and safe?</p></article>
-      <article class="card score"><span class="k">4</span><span class="si"><svg class="ic"><use href="#i-flow"/></svg></span><h3>End-to-end</h3><p>Does the whole pipeline deliver?</p></article>
+      <article class="card score"><span class="k">1</span><span class="si"><svg class="ic"><use href="#i-route"/></svg></span><h3>Routing</h3><p>Accuracy of task selection.</p></article>
+      <article class="card score"><span class="k">2</span><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><h3>Clinical</h3><p>Task metrics with the correct task given.</p></article>
+      <article class="card score"><span class="k">3</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Report</h3><p>Claims checked against the hidden reference facts.</p></article>
+      <article class="card score"><span class="k">4</span><span class="si"><svg class="ic"><use href="#i-flow"/></svg></span><h3>End-to-end</h3><p>Task and report scores with the agent’s own routing.</p></article>
     </div>
     <div class="metrics">
       <span class="pill">Segmentation · Dice, HD95</span><span class="pill">Classification · AUROC, F1</span><span class="pill">Detection · IoU</span><span class="pill">Landmarks · relative error</span>
@@ -763,8 +753,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
     <div class="card rs">
       <div>
-        <h3>Report score, per case</h3>
-        <p class="sub">Example: a report with three required facts.</p>
+        <h3>Report score example</h3>
         <ul class="claims">
           <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>A lesion is present.<em>correct</em></li>
           <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>One region is segmented.<em>correct</em></li>
@@ -778,10 +767,10 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         <div class="bar b"><div class="top"><span>Penalty · 1 out-of-scope claim</span><b>0.75</b></div><div class="track"><div class="fill"></div></div></div>
         <div class="times">=</div>
         <div class="bar s"><div class="top"><span>Report score</span><b>0.50</b></div><div class="track"><div class="fill"></div></div></div>
-        <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Claims must match hidden facts; unsupported claims cost points.</p>
+        <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Each out-of-scope claim costs 0.25.</p>
       </div>
     </div>
-    <p class="note center" style="margin-top:14px">Draft scoring. Weights between the four scores and the ranking rule <span class="tba">TBA</span></p>
+    <p class="note center" style="margin-top:14px">Scoring is a draft. Weights and ranking rule <span class="tba">TBA</span></p>
   </div>
 </section>
 
@@ -789,13 +778,12 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="submission">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Submission</p>
-      <h2>Ship it in <em>three</em> steps.</h2>
+      <h2>Submission</h2>
     </div>
     <ol class="sub3">
-      <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-box"/></svg></span><h3>Build your agent in a Docker image</h3><p>Weights inside, ≤ 20 GB.</p></li>
-      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Upload to Codabench</h3><p>Validation, then final test.</p></li>
-      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-trophy"/></svg></span><h3>Scored on the hidden test</h3><p>Four scores, one leaderboard.</p></li>
+      <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-box"/></svg></span><h3>Docker image</h3><p>Agent and weights in one image (up to 20&nbsp;GB).</p></li>
+      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Codabench</h3><p>Submit to the validation phase, then the final test phase.</p></li>
+      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-trophy"/></svg></span><h3>Ranking</h3><p>Submissions are scored on the hidden test set.</p></li>
     </ol>
     <div class="limits" aria-label="Runtime limits (provisional)">
       <span class="pill"><svg class="ic"><use href="#i-gpu"/></svg>1 × RTX 4090 · 24 GB</span>
@@ -803,7 +791,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <span class="pill"><svg class="ic"><use href="#i-nonet"/></svg>No internet</span>
       <span class="pill"><svg class="ic"><use href="#i-disk"/></svg>32 GB RAM · 8 CPUs</span>
     </div>
-    <p class="note center" style="margin-top:12px">Limits are provisional.</p>
+    <p class="note center" style="margin-top:12px">Runtime limits are provisional.</p>
   </div>
 </section>
 
@@ -811,18 +799,17 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 <section id="schedule">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Schedule &amp; team</p>
-      <h2>See you at <em>ISBI 2027</em>.</h2>
+      <h2>Schedule and organizers</h2>
     </div>
     <div class="duo">
       <div class="card panel">
-        <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Challenge schedule</h3></div>
+        <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Schedule</h3></div>
         <ol class="sched">
-          <li class="next"><span class="d">10 Dec 2026</span><span class="m">Training data + baseline<span id="soon">next</span></span></li>
+          <li class="next"><span class="d">10 Dec 2026</span><span class="m">Training data and baseline<span id="soon">next</span></span></li>
           <li><span class="d">Jan 2027</span><span class="m">Validation phase</span></li>
           <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
           <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
-          <li><span class="d">Apr 2027</span><span class="m">Results and winners</span></li>
+          <li><span class="d">Apr 2027</span><span class="m">Results announced</span></li>
           <li><span class="d">25–28 May 2027</span><span class="m">Challenge session at ISBI 2027</span></li>
         </ol>
       </div>
@@ -834,25 +821,24 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
           <div class="person"><span class="av" aria-hidden="true">RM</span><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
           <div class="person tbd"><span class="av" aria-hidden="true">+</span><div><h4>More organizers</h4><p>To be announced</p></div></div>
         </div>
-        <p class="prev">The team previously ran PSFHS (MICCAI 2023), IUGC (MICCAI 2024, 2025), FUGC (ISBI 2025) and FMC-UIA (ISBI 2026).</p>
+        <p class="prev">The organizers previously ran PSFHS (MICCAI 2023), IUGC (MICCAI 2024, 2025), FUGC (ISBI 2025) and FMC-UIA (ISBI 2026).</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= LICENCES ================= -->
+<!-- ================= LICENSES ================= -->
 <section id="licences">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Citations &amp; licences</p>
-      <h2>Cite the sources you use.</h2>
-      <p class="lead">M2-US aggregates published datasets. M2-US paper and BibTeX <span class="tba">TBA</span></p>
+      <h2>Licenses and citation</h2>
+      <p class="lead">M2-US combines published datasets; please cite each source you use. M2-US paper and BibTeX <span class="tba">TBA</span></p>
     </div>
     <div class="lic">
-      <span class="pill"><b>CC BY 4.0</b> · 24 public sources</span>
+      <span class="pill"><b>CC BY 4.0</b> · 24 sources</span>
       <span class="pill nc"><b>CC BY-NC-SA 4.0</b> · CAMUS (incl. cardiac_multi)</span>
       <span class="pill nc"><b>CC BY-NC-ND 4.0</b> · MVSeg2023 3D TEE</span>
-      <span class="pill"><b>Licence TBA</b> · MMOTU</span>
+      <span class="pill"><b>License TBA</b> · MMOTU</span>
       <span class="pill"><b>DINOv3 License</b> · baseline weights</span>
     </div>
     <details class="more" style="text-align:center">
@@ -884,7 +870,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
 <div class="reg">
   <div class="reg-in">
-    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration opens soon on Codabench</h2><p>Training data and baseline: 10 December 2026.</p></div></div>
+    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baseline: 10 December 2026.</p></div></div>
     <div class="btns">
       <a class="btn" href="https://zenodo.org/records/23558392" target="_blank" rel="noopener">Get the data <svg class="ic"><use href="#i-ext"/></svg></a>
       <a class="btn ghost" href="https://github.com/agentus2027" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>agentus2027</a>
