@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentUS 2027 · ISBI 2027 Challenge</title>
+<meta name="description" content="AgentUS 2027, an IEEE ISBI 2027 challenge: Agent-Based Multimodal Learning for Ultrasound Analysis. Participants build an ultrasound agent that selects the analysis task for a written request, runs it and writes a short report.">
+<meta name="theme-color" content="#F3F9FD">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgentUS 2027 · Agent-Based Multimodal Learning for Ultrasound Analysis">
+<meta property="og:description" content="One ultrasound agent, 26 image tasks plus video and 3D. IEEE ISBI 2027 challenge.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F9FD;
+  --sky:#E3F1FA;
+  --card:#FFFFFF;
+  --ink:#0B2545;
+  --text:#2E4762;
+  --muted:#52677F;
+  --line:#D5E6F1;
+  --teal:#0E9C97;
+  --teal-d:#0A7A76;
+  --teal-l:#DDF4F2;
+  --blue:#1C64C8;
+  --blue-l:#E2EEFC;
+  --ok:#14866B;   --ok-l:#DDF3EA;
+  --bad:#C2413A;  --bad-l:#FBE5E3;
+  --warn:#A86A00; --warn-l:#FDF0D6;
+  --seg:#0A7A76; --cls:#5B4BC4; --det:#9A5E00; --reg:#C2413A; --vid:#1C64C8; --vol:#A83A8A;
+  --shadow:0 1px 2px rgba(11,37,69,.04),0 10px 30px -8px rgba(20,90,140,.14);
+  --maxw:1180px;
+  --pad:clamp(16px,4.5vw,48px);
+  --display:"Manrope",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+img{max-width:100%;display:block}
+svg{display:block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:100;border-radius:6px}
+.skip:focus{left:8px}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tba{display:inline-block;font-size:.72rem;font-weight:600;color:var(--warn);background:var(--warn-l);border-radius:999px;padding:.1em .6em;vertical-align:.12em;letter-spacing:.02em}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,249,253,.86);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(213,230,241,.8)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.08rem;letter-spacing:-.02em;white-space:nowrap}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand em{font-style:normal;color:var(--teal)}
+.nav-links{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.nav-links a:hover,.nav-links a.on{color:var(--ink);background:var(--sky)}
+@media (max-width:980px){
+  .nav-in{flex-wrap:wrap;gap:2px 12px;padding-bottom:0}
+  .nav-in>nav{flex:1 0 100%;min-width:0;margin:0 calc(-1 * var(--pad))}
+  .nav-links{margin:0;padding:0 var(--pad) 8px;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+}
+
+/* ---------- buttons / chips ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:.55em;text-decoration:none;padding:.8em 1.3em;border-radius:999px;font-family:var(--display);font-weight:700;font-size:.95rem;border:1.5px solid var(--ink);background:var(--ink);color:#fff;transition:transform .15s,background-color .15s}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d);color:#fff;transform:translateY(-1px)}
+.btn.off{background:transparent;color:var(--muted);border:1.5px dashed #A9BFD0;cursor:not-allowed}
+.btn.off:hover{transform:none;background:transparent;color:var(--muted)}
+.btn .ic{font-size:1.05em}
+.pill{display:inline-flex;align-items:center;gap:.45em;font-size:.8rem;font-weight:600;padding:.35em .8em;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(700px 480px at 80% 30%,#D3ECF9 0%,rgba(211,236,249,0) 70%),
+  radial-gradient(520px 380px at 8% 0%,#E0F6F3 0%,rgba(224,246,243,0) 70%),
+  linear-gradient(180deg,#F7FBFE,var(--bg))}
+.hero-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:inline-flex;align-items:center;gap:.6em;font-size:.82rem;font-weight:600;color:var(--teal-d);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4em .95em;box-shadow:var(--shadow)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(14,156,151,.18)}
+.hero h1{margin-top:1.1rem;font-size:clamp(3.2rem,8.6vw,6.4rem);line-height:.95;font-weight:800;letter-spacing:-.05em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#0E9C97,#1C64C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;font-size:.4em;letter-spacing:-.02em;color:var(--muted);margin-top:.4em;font-weight:700}
+.subtitle{margin-top:1.1rem;font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,1.7vw,1.25rem);color:var(--ink);line-height:1.35;max-width:26ch}
+.pitch{margin-top:.7rem;max-width:42ch;font-size:1.02rem;color:var(--text)}
+.date{margin-top:1.5rem;display:inline-flex;align-items:center;gap:.7em;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6em 1em .6em .7em;box-shadow:var(--shadow)}
+.date .cal{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#14B8B0,#1C64C8);color:#fff;font-size:20px}
+.date b{display:block;font-family:var(--display);color:var(--ink);font-size:1.02rem;line-height:1.2}
+.date small{font-size:.8rem;color:var(--muted)}
+.hero .btns{margin-top:1.4rem}
+
+/* hero art */
+.art{position:relative;width:100%;aspect-ratio:640/560;container-type:inline-size;max-width:680px;justify-self:center}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.float{position:absolute;font-size:clamp(10.5px,2.15cqw,14px);line-height:1.3;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:1.1em;box-shadow:0 12px 30px -10px rgba(11,37,69,.28);color:var(--ink);font-weight:600}
+.chipf{display:flex;align-items:center;gap:.55em;padding:.55em .85em .55em .55em;border-radius:999px;white-space:nowrap}
+.chipf .dot{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-size:1em}
+.chipf .dot .ic{font-size:1.1em}
+.chipf .ok{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ok);color:#fff;margin-left:.2em}
+.chipf .ok .ic{font-size:.95em;stroke-width:2.6}
+.chipf small{display:block;font-weight:500;color:var(--muted);font-size:.86em}
+.bubble{padding:.8em 1em;max-width:15.5em;border-radius:1.1em 1.1em 1.1em .3em;white-space:normal}
+.bubble .who{display:flex;align-items:center;gap:.45em;font-size:.82em;color:var(--teal-d);margin-bottom:.3em;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bubble q{font-weight:600;quotes:"\201C" "\201D"}
+.mini{width:16.5em;padding:.9em 1em;border-radius:1em}
+.mini header{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:1.05em;margin-bottom:.5em}
+.mini header .ok{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ok);color:#fff}
+.mini header .ok .ic{stroke-width:2.6}
+.mini dl{margin:0;display:grid;gap:.4em}
+.mini dt{font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
+.mini dd{margin:0;font-weight:500;color:var(--text);font-size:.92em}
+@media (max-width:480px){.float.mini{display:none}}
+.lesion-ring{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sweep{transform-origin:0 0;animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-33deg)}to{transform:rotate(33deg)}}
+
+/* stats band */
+.stats{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-8px}
+.stat{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--teal-l);color:var(--teal-d);font-size:24px;flex:none}
+.stat:nth-child(2) .ico{background:var(--blue-l);color:var(--blue)}
+.stat:nth-child(3) .ico{background:#EEEBFB;color:var(--cls)}
+.stat:nth-child(4) .ico{background:#FDF0D6;color:var(--det)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2.4vw,1.75rem);color:var(--ink);line-height:1.1;letter-spacing:-.03em}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.stat{padding:12px;gap:10px}.stat .ico{width:38px;height:38px;font-size:20px}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,8vw,104px) 0 0;scroll-margin-top:60px}
+.head{text-align:center;max-width:720px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;color:var(--teal-d);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+h2 em{font-style:normal;color:var(--teal)}
+.lead{margin:.9rem auto 0;max-width:54ch;font-size:1.05rem;color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.note{font-size:.88rem;color:var(--muted)}
+.center{text-align:center}
+
+/* ---------- how ---------- */
+.steps{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0}
+.step{position:relative;padding:44px 18px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.step .num{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#14B8B0,#1C64C8);box-shadow:0 0 0 6px var(--bg),0 8px 18px -6px rgba(28,100,200,.6)}
+.step h3{font-size:1.15rem;line-height:1.2}
+.step .ill{margin:16px 0 14px;width:100%;height:172px;display:grid;place-items:center}
+.step p{font-size:.92rem;color:var(--muted);line-height:1.45}
+.step:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:20px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C64C8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");z-index:2}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.step:nth-child(2)::after{display:none}}
+@media (max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{display:none}}
+.say{position:relative;background:var(--teal-l);color:var(--ink);border-radius:18px 18px 18px 4px;padding:14px 16px;font-weight:600;font-size:.98rem;line-height:1.35;text-align:left;max-width:240px}
+.say q{quotes:"\201C" "\201D"}
+.doc{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.doc i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--teal-d);font-size:16px}
+.tools{display:grid;grid-template-columns:repeat(3,62px);gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:12px;background:#F2F7FB;border:1.5px solid transparent;color:var(--muted);font-size:.68rem;font-weight:600}
+.tool .ic{font-size:22px}
+.tool.on{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d);position:relative;box-shadow:0 6px 16px -6px rgba(14,156,151,.6)}
+.tool.on::after{content:"";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--ok) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+.ill svg.pred{width:100%;max-width:230px;height:auto}
+.rep{width:200px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 24px -12px rgba(11,37,69,.35);position:relative}
+.rep b{display:block;font-family:var(--display);font-size:.85rem;color:var(--ink);margin-bottom:6px}
+.rep .ln{display:flex;align-items:center;gap:6px;margin-top:7px}
+.rep .ln span{font-size:.6rem;font-weight:700;letter-spacing:.08em;color:var(--teal-d);width:66px;flex:none}
+.rep .ln i{height:7px;border-radius:4px;background:#DCE8F1;flex:1}
+.rep .ln i.s{flex:.6}
+.rep .seal{position:absolute;right:-12px;bottom:-12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:20px;box-shadow:0 0 0 5px #fff}
+.rep .seal .ic{stroke-width:2.8}
+.anyarch{margin:28px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.anyarch .pill,.limits .pill,.metrics .pill,.lic .pill{white-space:normal;text-align:left}
+@media (max-width:420px){.rhead span{display:none}}
+
+/* ---------- example ---------- */
+.ex{margin-top:clamp(32px,4vw,44px);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);background:linear-gradient(160deg,#FFFFFF,#F1F8FC)}
+@media (max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.lbl{display:flex;align-items:center;gap:.5em;font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.lbl .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.72rem;letter-spacing:0}
+.lbl .hid{margin-left:auto;display:inline-flex;align-items:center;gap:.35em;text-transform:none;letter-spacing:0;color:var(--warn);background:var(--warn-l);border-radius:999px;padding:.2em .65em;font-weight:600}
+.big-say{font-size:clamp(1.15rem,2vw,1.4rem);font-family:var(--display);font-weight:700;color:var(--ink);line-height:1.3}
+.big-say q{quotes:"\201C" "\201D"}
+.route{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.organ-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#14B8B0,#1C64C8);color:#fff;font-size:34px;flex:none}
+.route h3{font-size:1.35rem}
+.route .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:.4em;font-size:.82rem;font-weight:600;padding:.3em .75em;border-radius:999px}
+.tag.seg{background:var(--teal-l);color:var(--teal-d)}
+.tag.mod{background:var(--blue-l);color:var(--blue)}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.facts figure svg{width:100%;height:auto}
+.cc{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:.4em;font-size:.68rem;font-weight:600;color:#fff;background:rgba(6,20,38,.72);padding:.25em .6em;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cc b{background:#fff;color:var(--ink);border-radius:999px;padding:0 .45em;font-size:.95em}
+.fchips{display:grid;gap:9px}
+.fchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--ok-l);color:var(--ink);font-weight:600;font-size:.95rem}
+.fchip i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--ok);font-size:17px;flex:none;font-style:normal;font-family:var(--display);font-weight:800}
+.report{position:relative}
+.report dl{margin:0;display:grid;gap:12px}
+.report dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.report dl>div:first-child{border-top:0;padding-top:0}
+.report dt{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-d);padding-top:.2em}
+.report dd{margin:0;color:var(--ink);font-weight:500}
+@media (max-width:420px){.report dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.rhead img{width:30px;height:30px;border-radius:8px}
+.rhead b{font-family:var(--display);color:var(--ink);font-size:1.05rem}
+.rhead span{margin-left:auto;font-size:.75rem;color:var(--muted)}
+
+/* ---------- tasks ---------- */
+.organs{margin-top:clamp(32px,4vw,44px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+@media (max-width:1040px){.organs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.organs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.organ{padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;border-radius:20px}
+.organ .oi{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--teal-l);color:var(--teal-d);font-size:30px;margin-bottom:6px}
+.organ h3{font-size:1rem;line-height:1.2}
+.organ .cnt{font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.organ .cnt small{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:.25em}
+.organ .ty{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.organ .img{font-size:.76rem;color:var(--muted);margin-top:auto;padding-top:6px}
+.organ.big{grid-column:span 2;background:linear-gradient(140deg,#FFFFFF 40%,#E4F5F4)}
+.organ.big{position:relative}
+.organ.big .thumb{position:absolute;right:14px;top:14px;bottom:14px;width:40%;margin:0;border-radius:14px;overflow:hidden;background:#000}
+.organ.big .thumb img{width:100%;height:100%;object-fit:cover}
+.organ.big .thumb figcaption{position:absolute;left:6px;bottom:6px;font-size:.6rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.92);border-radius:999px;padding:.15em .5em}
+.organ.big>:not(.thumb){max-width:56%}
+.organ.big .oi{width:60px;height:60px;font-size:36px}
+.organ.ext{grid-column:span 2;background:linear-gradient(140deg,#FFFFFF 40%,#E6EEFB)}
+.organ.ext .oi{background:var(--blue-l);color:var(--blue)}
+@media (max-width:560px){.organ.big{grid-column:span 2}}
+.t{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:.2em .5em;border-radius:6px;line-height:1.3}
+.t.seg{background:var(--teal-l);color:var(--seg)}
+.t.cls{background:#EEEBFB;color:var(--cls)}
+.t.det{background:#FDF0D6;color:var(--det)}
+.t.lmk{background:var(--bad-l);color:var(--reg)}
+.t.vid{background:var(--blue-l);color:var(--vid)}
+.t.vol{background:#F8E6F2;color:var(--vol)}
+details.more{margin-top:18px}
+details.more summary{cursor:pointer;display:inline-flex;align-items:center;gap:.5em;font-weight:600;color:var(--blue);font-size:.92rem;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue-l);font-weight:700}
+details.more[open] summary::before{content:"\2212"}
+.idlist{margin-top:14px;columns:3 240px;column-gap:24px;font-size:.84rem;padding:18px 20px}
+.idlist p{break-inside:avoid;margin-bottom:8px}
+.idlist b{color:var(--ink);font-family:var(--display)}
+.idlist code{font-size:.92em;color:var(--text);background:#F2F7FB;padding:.05em .35em;border-radius:5px;overflow-wrap:anywhere}
+
+/* ---------- data ---------- */
+.splits{margin-top:clamp(28px,4vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.splits{grid-template-columns:minmax(0,1fr)}}
+.split{padding:18px 20px;display:flex;align-items:center;gap:16px}
+.split .si{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;font-size:26px;flex:none;background:var(--teal-l);color:var(--teal-d)}
+.split.test .si{background:#EAF0F5;color:var(--muted)}
+.split b{display:block;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--ink);line-height:1.1;letter-spacing:-.03em}
+.split .lab{font-size:.85rem;color:var(--muted)}
+.split .has{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.split .has span{display:inline-flex;align-items:center;gap:.3em;font-size:.72rem;font-weight:600;padding:.15em .55em;border-radius:999px;background:var(--ok-l);color:var(--ok)}
+.split.test .has span.h{background:#EAF0F5;color:var(--muted)}
+.strip{margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.strip figure{margin:0;position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.strip img{width:100%;height:100%;object-fit:cover;opacity:.95}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(180deg,rgba(6,20,38,0),rgba(6,20,38,.85));color:#fff;font-size:.72rem;line-height:1.3}
+.strip figcaption b{display:block;font-family:var(--display);font-size:.84rem}
+.strip .ccb{position:absolute;top:8px;right:8px;font-size:.62rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.92);border-radius:999px;padding:.2em .55em}
+.dsline{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+/* ---------- evaluation ---------- */
+.scores{margin-top:clamp(32px,4vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.scores{gap:10px}.score{padding:16px 14px}.score .k{display:none}.score .si{width:42px;height:42px;font-size:22px;margin-bottom:10px}}
+.score{padding:20px;position:relative;overflow:hidden}
+.score .si{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;font-size:26px;color:#fff;margin-bottom:14px}
+.score:nth-child(1) .si{background:linear-gradient(135deg,#14B8B0,#0A7A76)}
+.score:nth-child(2) .si{background:linear-gradient(135deg,#3B86E6,#1C4FA8)}
+.score:nth-child(3) .si{background:linear-gradient(135deg,#7E6EE0,#4B3BB0)}
+.score:nth-child(4) .si{background:linear-gradient(135deg,#E9A23B,#B06C08)}
+.score .k{position:absolute;right:16px;top:10px;font-family:var(--display);font-weight:800;font-size:3rem;color:#EEF4F8;line-height:1}
+.score h3{font-size:1.1rem}
+.score p{font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.rs{margin-top:20px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);align-items:center}
+@media (max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}
+.rs h3{font-size:1.25rem}
+.rs .sub{font-size:.95rem;color:var(--muted);margin-top:4px}
+.claims{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.claims li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-weight:500;color:var(--ink);font-size:.95rem}
+.claims li i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:15px;flex:none}
+.claims li i .ic{stroke-width:2.8}
+.claims .y{background:var(--ok-l)} .claims .y i{background:var(--ok)}
+.claims .x{background:var(--bad-l)} .claims .x i{background:var(--bad)}
+.claims .w{background:var(--warn-l)} .claims .w i{background:#C98400}
+.claims li em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.calc{display:grid;gap:14px}
+.bar{display:grid;gap:6px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;font-weight:600;color:var(--ink)}
+.bar .top b{font-family:var(--display);font-size:1.15rem}
+.bar .track{height:14px;border-radius:999px;background:#E6EEF4;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px}
+.bar.a .fill{width:66.7%;background:linear-gradient(90deg,#14B8B0,#0A7A76)}
+.bar.b .fill{width:75%;background:linear-gradient(90deg,#F2B544,#C98400)}
+.bar.s .fill{width:50%;background:linear-gradient(90deg,#3B86E6,#1C4FA8)}
+.bar.s .top b{font-size:1.6rem;color:var(--blue)}
+.times{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;font-weight:600}
+.times::before,.times::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule{margin-top:6px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:14px;background:var(--warn-l);color:var(--ink);font-weight:600;font-size:.92rem}
+.rule .ic{font-size:20px;color:#A86A00;margin-top:1px}
+.metrics{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* ---------- submission ---------- */
+.sub3{margin-top:clamp(32px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;list-style:none;padding:0}
+@media (max-width:760px){.sub3{grid-template-columns:minmax(0,1fr);gap:44px}}
+.sstep{position:relative;padding:26px 22px;text-align:center}
+.sstep .si{margin:0 auto 14px;display:grid;place-items:center;width:76px;height:76px;border-radius:24px;font-size:40px;color:#fff;background:linear-gradient(135deg,#14B8B0,#1C64C8);box-shadow:0 14px 28px -12px rgba(28,100,200,.7)}
+.sstep .k{position:absolute;top:14px;left:16px;font-family:var(--display);font-weight:800;color:var(--teal-d);font-size:.85rem}
+.sstep h3{font-size:1.15rem;line-height:1.25}
+.sstep p{font-size:.9rem;color:var(--muted);margin-top:4px}
+.sstep:not(:last-child)::after{content:"";position:absolute;right:-32px;top:50%;width:24px;height:24px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C64C8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+@media (max-width:760px){.sstep:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-36px;transform:translateX(-50%) rotate(90deg)}}
+.limits{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.limits .pill{font-size:.88rem;padding:.5em 1em;box-shadow:var(--shadow)}
+.limits .pill .ic{color:var(--teal-d);font-size:1.15em}
+
+/* ---------- schedule + team ---------- */
+.duo{margin-top:clamp(32px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:clamp(18px,2.6vw,26px)}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ph .pi{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#14B8B0,#1C64C8);color:#fff;font-size:23px}
+.ph h3{font-size:1.2rem;text-transform:uppercase;letter-spacing:.04em}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sched li{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#F2F8FC;border:1px solid #E3EEF5}
+.sched .d{font-family:var(--display);font-weight:800;color:var(--ink);font-size:.95rem}
+.sched .m{font-size:.93rem;color:var(--text)}
+.sched .m small{color:var(--muted);font-size:.8rem}
+.sched li.next{background:linear-gradient(100deg,#DDF4F2,#E2EEFC);border-color:#BFE6E3}
+.sched li.next .m{font-weight:600;color:var(--ink)}
+.sched li.next .m span{display:inline-block;margin-left:.4em;font-size:.72rem;font-weight:700;color:#fff;background:var(--teal-d);border-radius:999px;padding:.1em .6em}
+@media (max-width:420px){.sched li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.people{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#F2F8FC;border:1px solid #E3EEF5}
+.av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#14B8B0,#0A7A76);box-shadow:0 0 0 3px #fff,0 0 0 4px #BFE6E3}
+.person h4{font-size:1rem}
+.person p{font-size:.85rem;color:var(--muted);line-height:1.35}
+.person.tbd{background:transparent;border:1.5px dashed #BFD3E1}
+.person.tbd .av{background:#fff;color:var(--teal-d);box-shadow:none;border:1.5px dashed #9CC9D6;font-size:1.5rem}
+.prev{margin-top:14px;font-size:.84rem;color:var(--muted)}
+
+/* ---------- licences ---------- */
+.lic{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lic .pill b{font-weight:700}
+.lic .pill.nc{border-color:#F2C9C5;background:#FFF7F6}
+.refs{margin:14px 0 0;padding:18px 20px;list-style:none;columns:2 300px;column-gap:28px;font-size:.84rem}
+.refs li{break-inside:avoid;padding:6px 0;border-top:1px solid #EAF1F6}
+.refs a{overflow-wrap:anywhere}
+.refs b{color:var(--ink)}
+
+/* ---------- register bar + footer ---------- */
+.reg{margin:clamp(64px,8vw,104px) auto 0;max-width:var(--maxw);padding:0 var(--pad)}
+.reg-in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between;padding:clamp(18px,3vw,26px) clamp(20px,3vw,32px);border-radius:28px;background:linear-gradient(110deg,#0E9C97,#1C64C8);color:#fff;box-shadow:0 24px 50px -20px rgba(28,100,200,.6);position:relative;overflow:hidden}
+.reg-in::before{content:"";position:absolute;right:-60px;top:-120px;width:340px;height:340px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.reg-in .l{display:flex;align-items:center;gap:16px;position:relative}
+.reg-in .l i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);font-size:26px;flex:none}
+.reg-in h2{color:#fff;font-size:clamp(1.25rem,2.6vw,1.7rem);letter-spacing:-.02em}
+.reg-in p{color:rgba(255,255,255,.9);font-size:.92rem}
+.reg-in .btns{position:relative}
+.reg-in .btn{background:#fff;color:var(--ink);border-color:#fff}
+.reg-in .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.reg-in .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.reg-in .btn.ghost:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.isbi{max-width:var(--maxw);margin:clamp(56px,7vw,88px) auto 0;padding:0 var(--pad)}
+.isbi-in{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,36px);border-radius:28px;background:#fff;border:1px solid var(--line,#DCE8F2);box-shadow:0 18px 40px -26px rgba(14,60,110,.35)}
+.isbi-in img{width:clamp(120px,16vw,170px);height:auto;flex:none}
+.isbi-in .t{flex:1 1 260px}
+.isbi-in .t small{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.isbi-in h2{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.02em}
+.isbi-in p{color:var(--muted);margin-top:6px;font-size:.95rem;font-family:inherit;letter-spacing:0}
+footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot .brand{font-size:.98rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sweep,.lesion-ring{animation:none}
+  .draw{animation:none;stroke-dashoffset:0}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-seg" viewBox="0 0 24 24"><path d="M7 5.5c3-2.2 9-2 11 1.8s.4 10.4-5 10.7S3.6 16 3.8 12 5 7 7 5.5z" stroke-dasharray="3 2.6"/><circle cx="12" cy="11.5" r="2.2"/></symbol>
+    <symbol id="i-cls" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+    <symbol id="i-det" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-meas" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7 17 17 7M9 11.5l1.5 1.5M11.5 9 13 10.5M6.5 14l1.5 1.5"/></symbol>
+    <symbol id="i-vid" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></symbol>
+    <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.6-3.6 3.1-5.5 6.2-5.5s5.6 1.9 6.2 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14c2.6 0 4.3 1.6 4.8 4.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.3"/><circle cx="18.5" cy="5.5" r="2.3"/><circle cx="18.5" cy="12" r="2.3"/><circle cx="18.5" cy="18.5" r="2.3"/><path d="M7.8 12h8.4M7.5 10.8c3-1 3.5-5.3 8.7-5.3M7.5 13.2c3 1 3.5 5.3 8.7 5.3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 11h17v6.5a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M6 11V8h3v3M9 11V8h3v3M12 11V8h3v3M9 8V5h3v3"/><path d="M20.5 11c.8-1.6.4-3 0-3.4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.2 3.9 3.9 0 0 1-.4 7.8"/><path d="M12 12.5v8M8.8 15.5 12 12.3l3.2 3.2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v3.5M8.5 20.5h7M9.5 20.5l.6-4h3.8l.6 4"/></symbol>
+    <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-nonet" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.2a5 5 0 0 1 5.2-1.1M5.2 12.7a9.8 9.8 0 0 1 3.6-2.3M2 9.2a14.5 14.5 0 0 1 3.3-2.3M12 5a14.6 14.6 0 0 1 10 4.2M16.4 10.6a9.8 9.8 0 0 1 2.4 2.1"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+    <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5.5 0 9 6 9 6a16 16 0 0 1-2.6 3.3M6.4 7.4C4.2 8.9 3 12 3 12s3.5 6 9 6a9 9 0 0 0 4.3-1.1M9.9 10a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5M6 3.5H4.5M15 3.5h1.5M10.5 13v2.5a4.5 4.5 0 0 0 9 0v-2"/><circle cx="19.5" cy="11.5" r="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8zM3 12.2l9 4.5 9-4.5M3 16.4l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.5 3.3 5.5 3.6 5.5 3.6a4.2 4.2 0 0 0-.1 3.1 4.5 4.5 0 0 0-1.2 3.1c0 4.5 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V21"/></symbol>
+    <!-- organs -->
+    <symbol id="o-fetus" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="4"/><path d="M13 10.2c2.8 1.3 4.4 3.8 3.6 6.6-.8 2.7-4.2 3.8-6.8 2.5-1.9-.9-2.6-2.9-1.7-4.6"/><path d="M10.5 15.5c1.2.4 2.4 0 3-1"/></symbol>
+    <symbol id="o-uterus" viewBox="0 0 24 24"><path d="M3 7.5c2-1.2 3.8-.4 5 1.5h8c1.2-1.9 3-2.7 5-1.5M8 9c0 4.5 1.6 7 4 7s4-2.5 4-7M12 16v4.5"/><circle cx="3.5" cy="10.5" r="1.4"/><circle cx="20.5" cy="10.5" r="1.4"/></symbol>
+    <symbol id="o-breast" viewBox="0 0 24 24"><path d="M3.5 7.5c0 7 3.8 12 8.5 12s8.5-5 8.5-12"/><circle cx="12" cy="14.5" r="1.7"/></symbol>
+    <symbol id="o-thyroid" viewBox="0 0 24 24"><path d="M12 6v12M12 9.5c-.8-3-3.6-4.3-5.6-3.3S4 12.5 6 15.6s5 2 6-1.1M12 9.5c.8-3 3.6-4.3 5.6-3.3s2.4 6.3.4 9.4-5 2-6-1.1"/></symbol>
+    <symbol id="o-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="o-lung" viewBox="0 0 24 24"><path d="M12 3.5V11M12 9c-.8 1.8-2.6 2.2-2.6 2.2M12 9c.8 1.8 2.6 2.2 2.6 2.2M9.2 7.5C6.2 7.5 4 11.8 4 16.2 4 18.4 5 19.5 7 19.5s3-1.1 3-3.2V9.8M14.8 7.5c3 0 5.2 4.3 5.2 8.7 0 2.2-1 3.3-3 3.3s-3-1.1-3-3.2V9.8"/></symbol>
+    <symbol id="o-vessel" viewBox="0 0 24 24"><path d="M3 8.5c4-3 8 2.5 18-.5M3 15.5c4-3 8 2.5 18-.5"/><path d="M8 11.5h1.5M13 12.5h1.5" /></symbol>
+    <symbol id="o-liver" viewBox="0 0 24 24"><path d="M3 9.5c3-3.2 10.5-4 16.2-3 2 .4 2.4 2.2 1.3 3.7-2.3 3.3-7.5 7.3-12.5 8C4.8 18.7 3 16.6 3 13.6z"/><path d="M13 7v4"/></symbol>
+    <symbol id="o-kidney" viewBox="0 0 24 24"><path d="M9.5 4C6.2 4 4 7.6 4 12s2.2 8 5.5 8c2.2 0 2.8-1.8 1.8-3.6-.8-1.6-.9-3.4-.1-4.6 1-1.6 1.3-3.3.6-5.4C11.4 5 10.6 4 9.5 4z"/><path d="M14.5 4c3.3 0 5.5 3.6 5.5 8s-2.2 8-5.5 8"/></symbol>
+    <symbol id="o-echo" viewBox="0 0 24 24"><path d="M9.5 18.5S3.5 14.8 3.5 10.2a3.3 3.3 0 0 1 6-1.9 3.3 3.3 0 0 1 6 1.9"/><rect x="12.5" y="12.5" width="9" height="8" rx="2"/><path d="M16 14.6v3.8l3-1.9z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Agent<em>US</em> 2027</span></a>
+    <nav aria-label="Sections">
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#example">Example</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#evaluation">Evaluation</a></li>
+      <li><a href="#submission">Submit</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="kicker"><i></i>IEEE ISBI 2027 Challenge</span>
+      <h1>Agent<em>US</em><span>2027</span></h1>
+      <p class="subtitle">Agent-Based Multimodal Learning for Ultrasound Analysis</p>
+      <p class="pitch">One agent. Any ultrasound request. The right expert tool, and a report you can trust.</p>
+      <div class="date">
+        <span class="cal"><svg class="ic"><use href="#i-cal"/></svg></span>
+        <span><b>Training data · 10 Dec 2026</b><small>with the baseline <span id="countdown"></span></small></span>
+      </div>
+      <div class="btns">
+        <span class="btn off" role="link" aria-disabled="true" title="Download link on 10 December 2026">Data · 10 Dec</span>
+        <span class="btn off" role="link" aria-disabled="true" title="Registration on Codabench opens soon">Register · soon</span>
+      </div>
+    </div>
+
+    <div class="art" aria-label="Illustration: a clinician asks to outline a breast lesion; ultrasound images of breast, fetal head and fetal heart; the agent outlines the lesion and writes a short report." role="img">
+      <svg viewBox="0 0 640 560" aria-hidden="true">
+        <defs>
+          <path id="fanP" d="M-15.3 21 L-176.3 242.7 A300 300 0 0 0 176.3 242.7 L15.3 21 A26 26 0 0 1 -15.3 21Z"/>
+          <clipPath id="fanC"><use href="#fanP"/></clipPath>
+          <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0B2545" flood-opacity=".28"/></filter>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FF5E8" stop-opacity=".7"/><stop offset="1" stop-color="#9FF5E8" stop-opacity="0"/></linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#BFE6F7" stop-opacity=".9"/><stop offset="1" stop-color="#BFE6F7" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- background rings + dots -->
+        <circle cx="320" cy="290" r="310" fill="url(#halo)"/>
+        <g fill="none" stroke="#B9DCEE" stroke-width="1.5">
+          <circle cx="320" cy="58" r="360" stroke-opacity=".6"/><circle cx="320" cy="58" r="440" stroke-opacity=".4"/><circle cx="320" cy="58" r="530" stroke-opacity=".25"/>
+        </g>
+        <g fill="#7CC3E6"><circle cx="30" cy="300" r="5"/><circle cx="622" cy="210" r="6"/><circle cx="600" cy="380" r="4"/><circle cx="60" cy="520" r="7" fill-opacity=".6"/><circle cx="520" cy="20" r="4"/></g>
+        <!-- splayed fans: one probe, many ultrasound domains -->
+        <!-- left fan -->
+        <g transform="translate(320 46) rotate(36) scale(.98)">
+          <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="9" filter="url(#sh)"/>
+          <g clip-path="url(#fanC)"><image href="assets/us_fetal_head.jpg" x="-306" y="26" width="488" height="330" preserveAspectRatio="none"/></g>
+        </g>
+        <!-- right fan -->
+        <g transform="translate(320 46) rotate(-36) scale(.98)">
+          <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="9" filter="url(#sh)"/>
+          <g clip-path="url(#fanC)"><image href="assets/us_fetal_plane_a.jpg" x="-173" y="42" width="486" height="335" preserveAspectRatio="none"/></g>
+        </g>
+        <!-- front fan -->
+        <g transform="translate(320 46) scale(1.2)">
+          <use href="#fanP" fill="#05080C" stroke="#fff" stroke-width="8" filter="url(#sh)"/>
+          <g clip-path="url(#fanC)">
+            <image href="assets/us_breast.jpg" x="-191" y="-29" width="512" height="423" preserveAspectRatio="none"/>
+            <g class="sweep"><path d="M0 0 L-9 320 L9 320Z" fill="url(#beam)" opacity=".45"/></g>
+            <g transform="translate(-191 -29)" filter="url(#glow)">
+              <path class="lesion-ring" d="M240 218 L235 211 L230 195 L224 189 L195 179 L187 180 L181 183 L177 195 L160 207 L150 208 L144 212 L141 220 L144 227 L144 237 L147 242 L151 242 L157 247 L164 249 L176 249 L192 244 L206 245 L224 242 L229 239 L241 226Z" fill="#3FE6CC" fill-opacity=".3"/>
+              <path class="draw" pathLength="1" d="M240 218 L235 211 L230 195 L224 189 L195 179 L187 180 L181 183 L177 195 L160 207 L150 208 L144 212 L141 220 L144 227 L144 237 L147 242 L151 242 L157 247 L164 249 L176 249 L192 244 L206 245 L224 242 L229 239 L241 226Z" fill="none" stroke="#6FFBE4" stroke-width="2.2" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+        <!-- agent node at the probe -->
+        <circle class="lesion-ring" cx="320" cy="46" r="30" fill="#0E9C97" fill-opacity=".18"/>
+        <circle cx="320" cy="46" r="20" fill="#fff" stroke="#D5E6F1"/><circle cx="320" cy="46" r="8.5" fill="#0E9C97"/>
+        <!-- leader from lesion to chip -->
+        <path d="M260 268 C226 268 214 330 196 352" fill="none" stroke="#0E9C97" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="260" cy="268" r="4.5" fill="#0E9C97"/>
+      </svg>
+
+      <div class="float bubble" style="left:0;top:0">
+        <span class="who"><svg class="ic"><use href="#i-steth"/></svg>Clinician</span>
+        <q>Please outline the lesion in this breast ultrasound image.</q>
+      </div>
+      <div class="float chipf" style="right:0;top:47%">
+        <span class="dot"><svg class="ic"><use href="#o-fetus"/></svg></span>
+        <span>Fetal plane<small>classification</small></span><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>
+      </div>
+      <div class="float chipf" style="right:69.5%;top:58%">
+        <span class="dot"><svg class="ic"><use href="#o-breast"/></svg></span>
+        <span>Breast lesion<small>segmentation</small></span><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span>
+      </div>
+      <div class="float mini" style="right:0;bottom:0">
+        <header>Report <span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></header>
+        <dl>
+          <div><dt>Findings</dt><dd>One lesion region, wider-than-tall.</dd></div>
+          <div><dt>Impression</dt><dd>Reference label: lesion present.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" style="padding-bottom:36px">
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>26</b><span>image tasks</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-vid"/></svg></span><div><b>+3</b><span>video &amp; 3D tasks</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#o-heart"/></svg></span><div><b>9</b><span>organ groups</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-img"/></svg></span><div><b>39,570</b><span>training images</span></div></div>
+  </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p class="lead">Each case is an ultrasound image with a written request. The agent selects the task, runs it and writes a short report.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="card step">
+        <span class="num">01</span>
+        <h3>Instruction</h3>
+        <div class="ill">
+          <div>
+            <div class="say"><q>Please outline the lesion in this breast ultrasound image.</q></div>
+            <div class="doc"><i><svg class="ic"><use href="#i-steth"/></svg></i>Clinician request + image</div>
+          </div>
+        </div>
+      </li>
+      <li class="card step">
+        <span class="num">02</span>
+        <h3>Task selection</h3>
+        <div class="ill">
+          <div class="tools" aria-label="Tools: segment (selected), classify, detect, measure, video, 3D">
+            <span class="tool on"><svg class="ic"><use href="#i-seg"/></svg>Segment</span>
+            <span class="tool"><svg class="ic"><use href="#i-cls"/></svg>Classify</span>
+            <span class="tool"><svg class="ic"><use href="#i-det"/></svg>Detect</span>
+            <span class="tool"><svg class="ic"><use href="#i-meas"/></svg>Measure</span>
+            <span class="tool"><svg class="ic"><use href="#i-vid"/></svg>Video</span>
+            <span class="tool"><svg class="ic"><use href="#i-3d"/></svg>3D</span>
+          </div>
+        </div>
+      </li>
+      <li class="card step">
+        <span class="num">03</span>
+        <h3>Prediction</h3>
+        <div class="ill">
+          <svg class="pred" viewBox="0 0 230 172" role="img" aria-label="Breast ultrasound with the predicted lesion outline">
+            <defs><clipPath id="c3"><rect width="230" height="172" rx="14"/></clipPath></defs>
+            <g clip-path="url(#c3)">
+              <image href="assets/us_breast.jpg" x="-109" y="-153" width="512" height="423" transform="scale(1.4)" preserveAspectRatio="none"/>
+              <g transform="scale(1.4) translate(-109 -153)"><path d="M240 218 L235 211 L230 195 L224 189 L195 179 L187 180 L181 183 L177 195 L160 207 L150 208 L144 212 L141 220 L144 227 L144 237 L147 242 L151 242 L157 247 L164 249 L176 249 L192 244 L206 245 L224 242 L229 239 L241 226Z" fill="#3FE6CC" fill-opacity=".3" stroke="#6FFBE4" stroke-width="1.8" stroke-linejoin="round"/></g>
+            </g>
+          </svg>
+        </div>
+      </li>
+      <li class="card step">
+        <span class="num">04</span>
+        <h3>Report</h3>
+        <div class="ill">
+          <div class="rep" aria-hidden="true">
+            <b>Breast ultrasound</b>
+            <div class="ln"><span>EXAM</span><i></i></div>
+            <div class="ln"><span>FINDINGS</span><i></i></div>
+            <div class="ln"><span></span><i class="s"></i></div>
+            <div class="ln"><span>IMPRESSION</span><i></i></div>
+            <span class="seal"><svg class="ic"><use href="#i-check"/></svg></span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <div class="anyarch">
+      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No task ID is given in the final test phase</span>
+      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any architecture: LLM, VLM, foundation model or rule-based</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKED EXAMPLE ================= -->
+<section id="example">
+  <div class="wrap">
+    <div class="head">
+      <h2>Example</h2>
+    </div>
+    <div class="card ex">
+      <div class="box">
+        <p class="lbl"><span class="n">1</span>Instruction</p>
+        <p class="big-say"><q>Please outline the lesion in this breast ultrasound image.</q></p>
+      </div>
+      <div class="box">
+        <p class="lbl"><span class="n">2</span>Task</p>
+        <div class="route">
+          <span class="organ-ic"><svg class="ic"><use href="#o-breast"/></svg></span>
+          <div>
+            <h3>Breast</h3>
+            <div class="tags"><span class="tag seg"><svg class="ic"><use href="#i-seg"/></svg>Lesion segmentation</span><span class="tag mod"><svg class="ic"><use href="#i-img"/></svg>2D image</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <p class="lbl"><span class="n">3</span>Reference facts <span class="hid"><svg class="ic"><use href="#i-eyeoff"/></svg>hidden at test time</span></p>
+        <div class="facts">
+          <figure>
+            <svg viewBox="110 150 170 128" role="img" aria-label="Training image with its reference lesion mask outlined">
+              <image href="assets/us_breast.jpg" width="512" height="423"/>
+              <path d="M240 218 L235 211 L230 195 L224 189 L195 179 L187 180 L181 183 L177 195 L160 207 L150 208 L144 212 L141 220 L144 227 L144 237 L147 242 L151 242 L157 247 L164 249 L176 249 L192 244 L206 245 L224 242 L229 239 L241 226Z" fill="#3FE6CC" fill-opacity=".3" stroke="#6FFBE4" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <figcaption class="cc"><b>CC BY 4.0</b></figcaption>
+          </figure>
+          <div class="fchips">
+            <span class="fchip"><i><svg class="ic"><use href="#i-check"/></svg></i>Lesion present</span>
+            <span class="fchip"><i>1</i>One region</span>
+            <span class="fchip"><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></i>Wider-than-tall</span>
+          </div>
+        </div>
+      </div>
+      <div class="box report">
+        <p class="lbl"><span class="n">4</span>Reference report</p>
+        <dl>
+          <div><dt>Exam</dt><dd>Breast ultrasound, single 2D image; lesion segmentation.</dd></div>
+          <div><dt>Findings</dt><dd>One lesion region is segmented. The segmented region is wider-than-tall.</dd></div>
+          <div><dt>Impression</dt><dd>Reference label: lesion present, single region.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TASKS ================= -->
+<section id="tasks">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tasks</h2>
+    </div>
+    <div class="organs">
+      <article class="card organ big"><figure class="thumb"><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><figcaption>CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LMK 2</span></p><p class="img">22,590 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,245 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">3,650 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">5,093 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-liver"/></svg></span><h3>Liver</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">3,279 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-heart"/></svg></span><h3>Heart</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">1,199 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-vessel"/></svg></span><h3>Vascular</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">659 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-lung"/></svg></span><h3>Lung</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">636 training images</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-kidney"/></svg></span><h3>Abdominal</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">219 training images</p></article>
+      <article class="card organ ext"><span class="oi"><svg class="ic"><use href="#o-echo"/></svg></span><h3>Echo video &amp; 3D</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t vid">VIDEO 2</span><span class="t vol">3D</span></p><p class="img">Cardiac extensions</p></article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= DATA ================= -->
+<section id="data">
+  <div class="wrap">
+    <div class="head">
+      <h2>Data</h2>
+      <p class="lead">A large multi-domain ultrasound dataset with images from 12 countries. Download link on 10 December 2026.</p>
+    </div>
+
+    <div class="splits">
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>Hidden</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
+    </div>
+
+    <div class="strip">
+      <figure><img src="assets/us_breast.jpg" alt="Breast ultrasound with a lesion" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Breast</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_head.jpg" alt="Fetal head ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal head</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_plane_a.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b></figcaption></figure>
+      <figure><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Pubic symphysis</b></figcaption></figure>
+      <figure><img src="assets/us_fetal_plane_b.jpg" alt="Fetal standard plane ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Fetal plane</b></figcaption></figure>
+      <figure><img src="assets/us_carotid.jpg" alt="Common carotid artery ultrasound" loading="lazy"><span class="ccb">CC BY 4.0</span><figcaption><b>Carotid</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVALUATION ================= -->
+<section id="evaluation">
+  <div class="wrap">
+    <div class="head">
+      <h2>Evaluation</h2>
+    </div>
+    <div class="scores">
+      <article class="card score"><span class="k">1</span><span class="si"><svg class="ic"><use href="#i-route"/></svg></span><h3>Routing</h3><p>Accuracy of task selection.</p></article>
+      <article class="card score"><span class="k">2</span><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><h3>Clinical</h3><p>Task metrics with the correct task given.</p></article>
+      <article class="card score"><span class="k">3</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Report</h3><p>Claims checked against the hidden reference facts.</p></article>
+      <article class="card score"><span class="k">4</span><span class="si"><svg class="ic"><use href="#i-flow"/></svg></span><h3>End-to-end</h3><p>Task and report scores with the agent’s own routing.</p></article>
+    </div>
+    <div class="metrics">
+      <span class="pill">Segmentation · Dice, HD95</span><span class="pill">Classification · AUROC, F1</span><span class="pill">Detection · IoU</span><span class="pill">Landmarks · relative error</span>
+    </div>
+
+    <div class="card rs">
+      <div>
+        <h3>Report score example</h3>
+        <ul class="claims">
+          <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>A lesion is present.<em>correct</em></li>
+          <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>One region is segmented.<em>correct</em></li>
+          <li class="x"><i><svg class="ic"><use href="#i-x"/></svg></i>The region is taller-than-wide.<em>wrong</em></li>
+          <li class="w"><i><svg class="ic"><use href="#i-warn"/></svg></i>Recommend biopsy.<em>out of scope</em></li>
+        </ul>
+      </div>
+      <div class="calc" role="img" aria-label="Score equals 2 of 3 facts correct, 0.67, times the penalty for one out-of-scope claim, 0.75, giving 0.50">
+        <div class="bar a"><div class="top"><span>Facts correct · 2 of 3</span><b>0.67</b></div><div class="track"><div class="fill"></div></div></div>
+        <div class="times">×</div>
+        <div class="bar b"><div class="top"><span>Penalty · 1 out-of-scope claim</span><b>0.75</b></div><div class="track"><div class="fill"></div></div></div>
+        <div class="times">=</div>
+        <div class="bar s"><div class="top"><span>Report score</span><b>0.50</b></div><div class="track"><div class="fill"></div></div></div>
+        <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Each out-of-scope claim costs 0.25.</p>
+      </div>
+    </div>
+    <p class="note center" style="margin-top:14px">Scoring is a draft. Weights and ranking rule <span class="tba">TBA</span></p>
+  </div>
+</section>
+
+<!-- ================= SUBMISSION ================= -->
+<section id="submission">
+  <div class="wrap">
+    <div class="head">
+      <h2>Submission</h2>
+    </div>
+    <ol class="sub3">
+      <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-box"/></svg></span><h3>Docker image</h3><p>Agent and weights in one image (up to 20&nbsp;GB).</p></li>
+      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Codabench</h3><p>Submit to the validation phase, then the final test phase.</p></li>
+      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-trophy"/></svg></span><h3>Ranking</h3><p>Submissions are scored on the hidden test set.</p></li>
+    </ol>
+    <div class="limits" aria-label="Runtime limits (provisional)">
+      <span class="pill"><svg class="ic"><use href="#i-gpu"/></svg>1 × RTX 4090 · 24 GB</span>
+      <span class="pill"><svg class="ic"><use href="#i-clock"/></svg>10 min load + 5 s per case</span>
+      <span class="pill"><svg class="ic"><use href="#i-nonet"/></svg>No internet</span>
+      <span class="pill"><svg class="ic"><use href="#i-disk"/></svg>32 GB RAM · 8 CPUs</span>
+    </div>
+    <p class="note center" style="margin-top:12px">Runtime limits are provisional.</p>
+  </div>
+</section>
+
+<!-- ================= SCHEDULE + TEAM ================= -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="head">
+      <h2>Schedule and organizers</h2>
+    </div>
+    <div class="duo">
+      <div class="card panel">
+        <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Schedule</h3></div>
+        <ol class="sched">
+          <li class="next"><span class="d">10 Dec 2026</span><span class="m">Training data and baseline<span id="soon">next</span></span></li>
+          <li><span class="d">Jan 2027</span><span class="m">Validation phase</span></li>
+          <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
+          <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
+          <li><span class="d">Apr 2027</span><span class="m">Results announced</span></li>
+          <li><span class="d">25–28 May 2027</span><span class="m">Challenge session at ISBI 2027, Lausanne</span></li>
+        </ol>
+      </div>
+      <div class="card panel" id="team">
+        <div class="ph"><span class="pi"><svg class="ic"><use href="#i-users"/></svg></span><h3>Organizers</h3></div>
+        <div class="people">
+          <div class="person"><span class="av" aria-hidden="true">FW</span><div><h4>Fangyijie Wang</h4><p>University College Dublin · Ireland</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">JB</span><div><h4>Jieyun Bai</h4><p>Jinan University · China</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">RM</span><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
+          <div class="person tbd"><span class="av" aria-hidden="true">+</span><div><h4>More organizers</h4><p>To be announced</p></div></div>
+        </div>
+        <p class="prev">The organizers have run ultrasound challenges at MICCAI 2023–2025 and ISBI 2025–2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LICENSES ================= -->
+<section id="licences">
+  <div class="wrap">
+    <div class="head">
+      <h2>Licenses and citation</h2>
+      <p class="lead">The data combines published datasets. Licenses and the sources to cite come with the data release.</p>
+    </div>
+    <div class="lic">
+      <span class="pill"><b>CC BY 4.0</b> · most sources</span>
+      <span class="pill nc"><b>CC BY-NC</b> · some sources</span>
+      <span class="pill"><b>DINOv3 License</b> · baseline weights</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="isbi" aria-label="IEEE ISBI 2027">
+  <div class="isbi-in">
+    <a href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener"><img src="assets/isbi2027_logo.png" alt="IEEE International Symposium on Biomedical Imaging (ISBI) logo" width="170" height="119" loading="lazy"></a>
+    <div class="t">
+      <small>A challenge at</small>
+      <h2>IEEE ISBI 2027</h2>
+      <p>Lausanne, Switzerland · 25–28 May 2027 · SwissTech Convention Center, EPFL</p>
+    </div>
+    <a class="btn" href="https://biomedicalimaging.org/2027/" target="_blank" rel="noopener">ISBI 2027 website <svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+</section>
+
+<div class="reg">
+  <div class="reg-in">
+    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baseline: 10 December 2026.</p></div></div>
+    <div class="btns">
+      <span class="btn off" role="link" aria-disabled="true" title="Download link on 10 December 2026">Data · 10 Dec</span>
+      <a class="btn ghost" href="https://github.com/agentus2027" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>agentus2027</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Agent<em>US</em> 2027</span></a>
+    <p>Agent-Based Multimodal Learning for Ultrasound Analysis · IEEE ISBI 2027, with the IEEE Signal Processing Society.</p>
+  </div>
+</footer>
+
+<script>
+// Countdown to the training-data release, and active-section highlighting in the nav.
+(function(){
+  var el=document.getElementById('countdown');
+  var days=Math.ceil((Date.UTC(2026,11,10)-Date.now())/864e5);
+  if(el){ el.textContent = days>1 ? '· in '+days+' days' : days===1 ? '· tomorrow' : days===0 ? '· today' : '· out now'; }
+  if(days<0){ var s=document.getElementById('soon'); if(s) s.textContent='out'; }
+  if(!('IntersectionObserver' in window)) return;
+  var links={};
+  document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && links[e.target.id]){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('on');});
+        links[e.target.id].classList.add('on');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  window.addEventListener('scroll',function(){ if(window.scrollY<200) Object.keys(links).forEach(function(k){links[k].classList.remove('on');}); },{passive:true});
+  document.querySelectorAll('main section[id], #team').forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
