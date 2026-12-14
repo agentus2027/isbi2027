@@ -354,6 +354,10 @@ details.more[open] summary::before{content:"\2212"}
 .av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#14B8B0,#0A7A76);box-shadow:0 0 0 3px #fff,0 0 0 4px #BFE6E3}
 .person h4{font-size:1rem}
 .person p{font-size:.85rem;color:var(--muted);line-height:1.35}
+.contrib{margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid #E3EEF5}
+.contrib h4{font-size:1rem;margin-bottom:4px}
+.contrib p{font-size:.9rem;color:var(--muted)}
+@media(min-width:1100px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .person.tbd{background:transparent;border:1.5px dashed #BFD3E1}
 .person.tbd .av{background:#fff;color:var(--teal-d);box-shadow:none;border:1.5px dashed #9CC9D6;font-size:1.5rem}
 .prev{margin-top:14px;font-size:.84rem;color:var(--muted)}
@@ -626,7 +630,8 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
     </ol>
     <div class="anyarch">
       <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No task ID is given in the final test phase</span>
-      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any architecture: LLM, VLM, foundation model or rule-based</span>
+      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any locally run architecture: LLM, VLM, foundation model or rule-based</span>
+      <span class="pill"><svg class="ic"><use href="#i-route"/></svg>Two baselines: LLM planner with an anatomy tool, and a VLM router</span>
     </div>
   </div>
 </section>
@@ -708,13 +713,27 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Data</h2>
-      <p class="lead">A large multi-domain ultrasound dataset with images from 12 countries. Download link on 14 December 2026.</p>
+      <p class="lead">A large multi-domain ultrasound dataset with images from 12 countries. Access with a signed Data Usage Agreement; download links from 14 December 2026.</p>
     </div>
 
     <div class="splits">
       <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
       <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
       <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>Hidden</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
+    </div>
+    <p class="note center" style="margin-top:12px">Reference reports include clinical data an agent can derive where available: measurements in mm, gestational age, ejection fraction, cardiac view and phase, benign / malignant class.</p>
+
+    <h3 class="center" style="margin-top:clamp(36px,5vw,52px);text-align:center">Data access</h3>
+    <ol class="sub3" style="margin-top:20px">
+      <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Sign the agreement</h3><p><a href="assets/AgentUS_2027_Data_Usage_Agreement.pdf" target="_blank" rel="noopener">Download the Data Usage Agreement (PDF)</a>. Every team member who accesses the data signs it.</p></li>
+      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Send it to us</h3><p>Email the signed agreements to <a href="mailto:agentus.challenge@gmail.com"><b>agentus.challenge@gmail.com</b></a></p></li>
+      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><h3>Get approved</h3><p>Your Codabench registration is approved once we receive it. You then get our download links with the official splits.</p></li>
+    </ol>
+    <div class="limits" aria-label="Data use rules" style="margin-bottom:clamp(28px,4vw,40px)">
+      <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Use only the official train / val / test splits</span>
+      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No other copies of the source data, test images or their labels</span>
+      <span class="pill"><svg class="ic"><use href="#i-nonet"/></svg>Local models only: no external AI APIs</span>
+      <span class="pill"><svg class="ic"><use href="#i-warn"/></svg>Violations lead to disqualification</span>
     </div>
 
     <div class="strip">
@@ -751,16 +770,16 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
           <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>A lesion is present.<em>correct</em></li>
           <li class="y"><i><svg class="ic"><use href="#i-check"/></svg></i>One region is segmented.<em>correct</em></li>
           <li class="x"><i><svg class="ic"><use href="#i-x"/></svg></i>The region is taller-than-wide.<em>wrong</em></li>
-          <li class="w"><i><svg class="ic"><use href="#i-warn"/></svg></i>Recommend biopsy.<em>out of scope</em></li>
+          <li class="w"><i><svg class="ic"><use href="#i-warn"/></svg></i>Recommend biopsy.<em>forbidden</em></li>
         </ul>
       </div>
-      <div class="calc" role="img" aria-label="Score equals 2 of 3 facts correct, 0.67, times the penalty for one out-of-scope claim, 0.75, giving 0.50">
+      <div class="calc" role="img" aria-label="Score equals 2 of 3 facts correct, 0.67, times the penalty for one forbidden claim, 0.75, giving 0.50">
         <div class="bar a"><div class="top"><span>Facts correct · 2 of 3</span><b>0.67</b></div><div class="track"><div class="fill"></div></div></div>
         <div class="times">×</div>
-        <div class="bar b"><div class="top"><span>Penalty · 1 out-of-scope claim</span><b>0.75</b></div><div class="track"><div class="fill"></div></div></div>
+        <div class="bar b"><div class="top"><span>Penalty · 1 forbidden claim</span><b>0.75</b></div><div class="track"><div class="fill"></div></div></div>
         <div class="times">=</div>
         <div class="bar s"><div class="top"><span>Report score</span><b>0.50</b></div><div class="track"><div class="fill"></div></div></div>
-        <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Each out-of-scope claim costs 0.25.</p>
+        <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Each forbidden claim costs 0.25. Unverifiable clinical claims are not scored.</p>
       </div>
     </div>
     <p class="note center" style="margin-top:14px">Scoring is a draft. Weights and ranking rule <span class="tba">TBA</span></p>
@@ -798,7 +817,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <div class="card panel">
         <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Schedule</h3></div>
         <ol class="sched">
-          <li class="next"><span class="d">14 Dec 2026</span><span class="m">Training data and baseline<span id="soon">next</span></span></li>
+          <li class="next"><span class="d">14 Dec 2026</span><span class="m">Training data and baselines<span id="soon">next</span></span></li>
           <li><span class="d">Jan 2027</span><span class="m">Validation phase</span></li>
           <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
           <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
@@ -810,10 +829,15 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         <div class="ph"><span class="pi"><svg class="ic"><use href="#i-users"/></svg></span><h3>Organizers</h3></div>
         <div class="people">
           <div class="person"><span class="av" aria-hidden="true">FW</span><div><h4>Fangyijie Wang</h4><p>University College Dublin · Ireland</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">JB</span><div><h4>Jieyun Bai</h4><p>Jinan University · China</p></div></div>
           <div class="person"><span class="av" aria-hidden="true">RM</span><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
-          <div class="person tbd"><span class="av" aria-hidden="true">+</span><div><h4>More organizers</h4><p>To be announced</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">JB</span><div><h4>Jieyun Bai</h4><p>Jinan University · China</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">KC</span><div><h4>Kathleen Curran</h4><p>University College Dublin · Ireland</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">KL</span><div><h4>Karim Lekadir</h4><p>University of Barcelona · Spain</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">MY</span><div><h4>Mohammad Yaqub</h4><p>MBZUAI · United Arab Emirates</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">DN</span><div><h4>Dong Ni</h4><p>Shenzhen University · China</p></div></div>
+          <div class="person"><span class="av" aria-hidden="true">SL</span><div><h4>Shuo Li</h4><p>Case Western Reserve University · USA</p></div></div>
         </div>
+        <div class="contrib"><h4>Contributors</h4><p>Tanya Akumu · Vien Ngoc Dang · Amelia Jiménez-Sánchez</p></div>
         <p class="prev">The organizers have run ultrasound challenges at MICCAI 2023–2025 and ISBI 2025–2026.</p>
       </div>
     </div>
@@ -825,7 +849,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Licenses and citation</h2>
-      <p class="lead">The data combines published datasets. Licenses and the sources to cite come with the data release.</p>
+      <p class="lead">The data combines published datasets. Licenses and the sources to cite come with the data release. Use of the data is governed by the Data Usage Agreement.</p>
     </div>
     <div class="lic">
       <span class="pill"><b>CC BY 4.0</b> · most sources</span>
@@ -850,9 +874,10 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
 <div class="reg">
   <div class="reg-in">
-    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baseline: 14 December 2026.</p></div></div>
+    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baselines: 14 December 2026. Data access requires a signed Data Usage Agreement.</p></div></div>
     <div class="btns">
       <span class="btn off" role="link" aria-disabled="true" title="Download link on 14 December 2026">Data · 14 Dec</span>
+      <a class="btn ghost" href="assets/AgentUS_2027_Data_Usage_Agreement.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Data Usage Agreement</a>
       <a class="btn ghost" href="https://github.com/agentus2027" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>agentus2027</a>
     </div>
   </div>
