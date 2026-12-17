@@ -483,10 +483,11 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <p class="pitch">One agent. Any ultrasound request. The right expert tool, and a report you can trust.</p>
       <div class="date">
         <span class="cal"><svg class="ic"><use href="#i-cal"/></svg></span>
-        <span><b>Training data · 14 Dec 2026</b><small>with the starter kit <span id="countdown"></span></small></span>
+        <span><b>Training data · 17 Dec 2026</b><small>with the starter kit <span id="countdown"></span></small></span>
       </div>
       <div class="btns">
-        <span class="btn off" role="link" aria-disabled="true" title="Download link on 14 December 2026">Data · 14 Dec</span>
+        <a class="btn" href="#data">Data access</a>
+        <a class="btn ghost" href="https://github.com/agentus2027/agentus2027-starter" target="_blank" rel="noopener">Starter kit</a>
         <span class="btn off" role="link" aria-disabled="true" title="Registration on Codabench opens soon">Register · soon</span>
       </div>
     </div>
@@ -817,7 +818,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <div class="card panel">
         <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Schedule</h3></div>
         <ol class="sched">
-          <li class="next"><span class="d">14 Dec 2026</span><span class="m">Training data and starter kit<span id="soon">next</span></span></li>
+          <li class="next"><span class="d">17 Dec 2026</span><span class="m">Training data and starter kit<span id="soon">out</span></span></li>
           <li><span class="d">Jan 2027</span><span class="m">Validation phase</span></li>
           <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
           <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
@@ -873,9 +874,9 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
 <div class="reg">
   <div class="reg-in">
-    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and starter kit: 14 December 2026. Data access requires a signed Data Usage Agreement.</p></div></div>
+    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and starter kit released on 17 December 2026. Data access requires a signed Data Usage Agreement.</p></div></div>
     <div class="btns">
-      <span class="btn off" role="link" aria-disabled="true" title="Download link on 14 December 2026">Data · 14 Dec</span>
+      <a class="btn" href="https://github.com/agentus2027/agentus2027-starter" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>Starter kit</a>
       <a class="btn ghost" href="assets/AgentUS_2027_Data_Usage_Agreement.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Data Usage Agreement</a>
       <a class="btn ghost" href="https://github.com/agentus2027" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>agentus2027</a>
     </div>
@@ -893,7 +894,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 // Countdown to the training-data release, and active-section highlighting in the nav.
 (function(){
   var el=document.getElementById('countdown');
-  var days=Math.ceil((Date.UTC(2026,11,14)-Date.now())/864e5);
+  var days=Math.ceil((Date.UTC(2026,11,17)-Date.now())/864e5);
   if(el){ el.textContent = days>1 ? '· in '+days+' days' : days===1 ? '· tomorrow' : days===0 ? '· today' : '· out now'; }
   if(days<0){ var s=document.getElementById('soon'); if(s) s.textContent='out'; }
   if(!('IntersectionObserver' in window)) return;
