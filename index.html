@@ -237,7 +237,8 @@ h2 em{font-style:normal;color:var(--teal)}
 .organ.big .thumb figcaption{position:absolute;left:6px;bottom:6px;font-size:.6rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.92);border-radius:999px;padding:.15em .5em}
 .organ.big>:not(.thumb){max-width:56%}
 .organ.big .oi{width:60px;height:60px;font-size:36px}
-.organ.ext{grid-column:span 2;background:linear-gradient(140deg,#FFFFFF 40%,#E6EEFB)}
+.organ.ext{grid-column:span 3;background:linear-gradient(140deg,#FFFFFF 40%,#E6EEFB)}
+@media (max-width:560px){.organ.ext{grid-column:auto}}
 .organ.ext .oi{background:var(--blue-l);color:var(--blue)}
 @media (max-width:560px){.organ.big{grid-column:span 2}}
 .t{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:.2em .5em;border-radius:6px;line-height:1.3}
@@ -482,7 +483,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <p class="pitch">One agent. Any ultrasound request. The right expert tool, and a report you can trust.</p>
       <div class="date">
         <span class="cal"><svg class="ic"><use href="#i-cal"/></svg></span>
-        <span><b>Training data · 14 Dec 2026</b><small>with the baseline <span id="countdown"></span></small></span>
+        <span><b>Training data · 14 Dec 2026</b><small>with the starter kit <span id="countdown"></span></small></span>
       </div>
       <div class="btns">
         <span class="btn off" role="link" aria-disabled="true" title="Download link on 14 December 2026">Data · 14 Dec</span>
@@ -561,9 +562,9 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
   <div class="stats" style="padding-bottom:36px">
     <div class="stat"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>26</b><span>image tasks</span></div></div>
-    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-vid"/></svg></span><div><b>+3</b><span>video &amp; 3D tasks</span></div></div>
-    <div class="stat"><span class="ico"><svg class="ic"><use href="#o-heart"/></svg></span><div><b>9</b><span>organ groups</span></div></div>
-    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-img"/></svg></span><div><b>39,570</b><span>training images</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-vid"/></svg></span><div><b>+2</b><span>video &amp; 3D tasks</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#o-heart"/></svg></span><div><b>8</b><span>organ groups</span></div></div>
+    <div class="stat"><span class="ico"><svg class="ic"><use href="#i-img"/></svg></span><div><b>33,314</b><span>training cases</span></div></div>
   </div>
 </div>
 
@@ -629,7 +630,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       </li>
     </ol>
     <div class="anyarch">
-      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No task ID is given in the final test phase</span>
+      <span class="pill"><svg class="ic"><use href="#i-eyeoff"/></svg>No task ID is given with validation or test requests</span>
       <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Any locally run architecture: LLM, VLM, foundation model or rule-based</span>
       <span class="pill"><svg class="ic"><use href="#i-route"/></svg>Two baselines: LLM planner with an anatomy tool, and a VLM router</span>
     </div>
@@ -693,16 +694,15 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <h2>Tasks</h2>
     </div>
     <div class="organs">
-      <article class="card organ big"><figure class="thumb"><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><figcaption>CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">11<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 4</span><span class="t lmk">LMK 2</span></p><p class="img">22,590 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,245 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">3,650 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">5,093 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-liver"/></svg></span><h3>Liver</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">3,279 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-heart"/></svg></span><h3>Heart</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">1,199 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-vessel"/></svg></span><h3>Vascular</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">659 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-lung"/></svg></span><h3>Lung</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">636 training images</p></article>
-      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-kidney"/></svg></span><h3>Abdominal</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">219 training images</p></article>
-      <article class="card organ ext"><span class="oi"><svg class="ic"><use href="#o-echo"/></svg></span><h3>Echo video &amp; 3D</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t vid">VIDEO 2</span><span class="t vol">3D</span></p><p class="img">Cardiac extensions</p></article>
+      <article class="card organ big"><figure class="thumb"><img src="assets/us_intrapartum.jpg" alt="Intrapartum ultrasound" loading="lazy"><figcaption>CC BY 4.0</figcaption></figure><span class="oi"><svg class="ic"><use href="#o-fetus"/></svg></span><h3>Maternal-fetal</h3><p class="cnt">10<small>tasks</small></p><p class="ty"><span class="t seg">SEG 5</span><span class="t cls">CLS 3</span><span class="t lmk">LMK 2</span></p><p class="img">16,743 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-uterus"/></svg></span><h3>Uterus &amp; cervix</h3><p class="cnt">5<small>tasks</small></p><p class="ty"><span class="t seg">SEG 3</span><span class="t det">DET</span><span class="t lmk">LMK</span></p><p class="img">2,037 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-breast"/></svg></span><h3>Breast</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">2,578 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-thyroid"/></svg></span><h3>Thyroid</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t det">DET</span></p><p class="img">4,913 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-liver"/></svg></span><h3>Liver</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t cls">CLS</span></p><p class="img">2,510 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-heart"/></svg></span><h3>Heart</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">822 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-vessel"/></svg></span><h3>Vascular</h3><p class="cnt">1<small>task</small></p><p class="ty"><span class="t seg">SEG</span></p><p class="img">659 training cases</p></article>
+      <article class="card organ"><span class="oi"><svg class="ic"><use href="#o-lung"/></svg></span><h3>Lung</h3><p class="cnt">3<small>tasks</small></p><p class="ty"><span class="t seg">SEG</span><span class="t cls">CLS 2</span></p><p class="img">2,295 training cases</p></article>
+      <article class="card organ ext"><span class="oi"><svg class="ic"><use href="#o-echo"/></svg></span><h3>Echo video &amp; 3D</h3><p class="cnt">2<small>tasks</small></p><p class="ty"><span class="t vid">VIDEO</span><span class="t vol">3D</span></p><p class="img">Cardiac extensions</p></article>
     </div>
 
   </div>
@@ -713,12 +713,12 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Data</h2>
-      <p class="lead">A large multi-domain ultrasound dataset with images from 12 countries. Access with a signed Data Usage Agreement; download links from 14 December 2026.</p>
+      <p class="lead">A large multi-domain ultrasound dataset of 2D images, cine loops and 3D volumes. Access with a signed Data Usage Agreement; approved teams receive restricted Google Drive links.</p>
     </div>
 
     <div class="splits">
-      <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>39,570</b><span class="lab">Training images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
-      <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>6,605</b><span class="lab">Validation images</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><b>33,314</b><span class="lab">Training cases</span><p class="has"><span>labels</span><span>facts</span><span>reports</span></p></div></div>
+      <div class="card split"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><b>10,493</b><span class="lab">Validation requests</span><p class="has"><span>inputs only</span></p></div></div>
       <div class="card split test"><span class="si"><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>Hidden</b><span class="lab">Final test images</span><p class="has"><span class="h">labels hidden</span></p></div></div>
     </div>
     <p class="note center" style="margin-top:12px">Reference reports include clinical data an agent can derive where available: measurements in mm, gestational age, ejection fraction, cardiac view and phase, benign / malignant class.</p>
@@ -727,7 +727,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
     <ol class="sub3" style="margin-top:20px">
       <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Sign the agreement</h3><p><a href="assets/AgentUS_2027_Data_Usage_Agreement.pdf" target="_blank" rel="noopener">Download the Data Usage Agreement (PDF)</a>. Every team member who accesses the data signs it.</p></li>
       <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Send it to us</h3><p>Email the signed agreements to <a href="mailto:agentus.challenge@gmail.com"><b>agentus.challenge@gmail.com</b></a></p></li>
-      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><h3>Get approved</h3><p>Your Codabench registration is approved once we receive it. You then get our download links with the official splits.</p></li>
+      <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><h3>Get approved</h3><p>Your Codabench registration is approved once we receive it. You then get restricted Google Drive links to the official splits, with the SHA-256 of each package.</p></li>
     </ol>
     <div class="limits" aria-label="Data use rules" style="margin-bottom:clamp(28px,4vw,40px)">
       <span class="pill"><svg class="ic"><use href="#i-layers"/></svg>Use only the official train / val / test splits</span>
@@ -755,12 +755,12 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
     </div>
     <div class="scores">
       <article class="card score"><span class="k">1</span><span class="si"><svg class="ic"><use href="#i-route"/></svg></span><h3>Routing</h3><p>Accuracy of task selection.</p></article>
-      <article class="card score"><span class="k">2</span><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><h3>Clinical</h3><p>Task metrics with the correct task given.</p></article>
+      <article class="card score"><span class="k">2</span><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><h3>Clinical</h3><p>Task metrics with the correct task given (validation: correctly routed requests).</p></article>
       <article class="card score"><span class="k">3</span><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Report</h3><p>Claims checked against the hidden reference facts.</p></article>
       <article class="card score"><span class="k">4</span><span class="si"><svg class="ic"><use href="#i-flow"/></svg></span><h3>End-to-end</h3><p>Task and report scores with the agent’s own routing.</p></article>
     </div>
     <div class="metrics">
-      <span class="pill">Segmentation · Dice, HD95</span><span class="pill">Classification · AUROC, F1</span><span class="pill">Detection · IoU</span><span class="pill">Landmarks · relative error</span>
+      <span class="pill">Segmentation · Dice</span><span class="pill">Classification · macro-F1</span><span class="pill">Detection · AP@0.5</span><span class="pill">Landmarks · distance score</span>
     </div>
 
     <div class="card rs">
@@ -782,7 +782,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
         <p class="rule"><svg class="ic"><use href="#i-warn"/></svg>Each forbidden claim costs 0.25. Unverifiable clinical claims are not scored.</p>
       </div>
     </div>
-    <p class="note center" style="margin-top:14px">Scoring is a draft. Weights and ranking rule <span class="tba">TBA</span></p>
+    <p class="note center" style="margin-top:14px">Weights between the four scores are a proposal. Final values <span class="tba">TBA</span></p>
   </div>
 </section>
 
@@ -794,7 +794,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
     </div>
     <ol class="sub3">
       <li class="card sstep"><span class="k">01</span><span class="si"><svg class="ic"><use href="#i-box"/></svg></span><h3>Docker image</h3><p>Agent and weights in one image (up to 20&nbsp;GB).</p></li>
-      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Codabench</h3><p>Submit to the validation phase, then the final test phase.</p></li>
+      <li class="card sstep"><span class="k">02</span><span class="si"><svg class="ic"><use href="#i-up"/></svg></span><h3>Codabench</h3><p>Validation: upload your outputs as a zip. Final test: the organizers run your image.</p></li>
       <li class="card sstep"><span class="k">03</span><span class="si"><svg class="ic"><use href="#i-trophy"/></svg></span><h3>Ranking</h3><p>Submissions are scored on the hidden test set.</p></li>
     </ol>
     <div class="limits" aria-label="Runtime limits (provisional)">
@@ -817,7 +817,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <div class="card panel">
         <div class="ph"><span class="pi"><svg class="ic"><use href="#i-cal"/></svg></span><h3>Schedule</h3></div>
         <ol class="sched">
-          <li class="next"><span class="d">14 Dec 2026</span><span class="m">Training data and baselines<span id="soon">next</span></span></li>
+          <li class="next"><span class="d">14 Dec 2026</span><span class="m">Training data and starter kit<span id="soon">next</span></span></li>
           <li><span class="d">Jan 2027</span><span class="m">Validation phase</span></li>
           <li><span class="d">1 Feb 2027</span><span class="m">Final test phase opens</span></li>
           <li><span class="d">Mar 2027</span><span class="m">Final submission deadline <small>(day TBA)</small></span></li>
@@ -849,12 +849,11 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
   <div class="wrap">
     <div class="head">
       <h2>Licenses and citation</h2>
-      <p class="lead">The data combines published datasets. Licenses and the sources to cite come with the data release. Use of the data is governed by the Data Usage Agreement.</p>
+      <p class="lead">The data combines published datasets. The list of sources, licenses and references to cite will be published on this page. Use of the data is governed by the Data Usage Agreement.</p>
     </div>
     <div class="lic">
       <span class="pill"><b>CC BY 4.0</b> · most sources</span>
       <span class="pill nc"><b>CC BY-NC</b> · some sources</span>
-      <span class="pill"><b>DINOv3 License</b> · baseline weights</span>
     </div>
   </div>
 </section>
@@ -874,7 +873,7 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
 
 <div class="reg">
   <div class="reg-in">
-    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and baselines: 14 December 2026. Data access requires a signed Data Usage Agreement.</p></div></div>
+    <div class="l"><i><svg class="ic"><use href="#i-link"/></svg></i><div><h2>Registration will open on Codabench</h2><p>Training data and starter kit: 14 December 2026. Data access requires a signed Data Usage Agreement.</p></div></div>
     <div class="btns">
       <span class="btn off" role="link" aria-disabled="true" title="Download link on 14 December 2026">Data · 14 Dec</span>
       <a class="btn ghost" href="assets/AgentUS_2027_Data_Usage_Agreement.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Data Usage Agreement</a>
