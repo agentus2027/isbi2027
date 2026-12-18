@@ -353,6 +353,7 @@ details.more[open] summary::before{content:"\2212"}
 .people{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#F2F8FC;border:1px solid #E3EEF5}
 .av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#14B8B0,#0A7A76);box-shadow:0 0 0 3px #fff,0 0 0 4px #BFE6E3}
+.person .ph-av{width:64px;height:64px;object-fit:cover;border-radius:18px;flex:none}
 .person h4{font-size:1rem}
 .person p{font-size:.85rem;color:var(--muted);line-height:1.35}
 .contrib{margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid #E3EEF5}
@@ -829,14 +830,14 @@ footer{padding:32px 0 40px;font-size:.84rem;color:var(--muted)}
       <div class="card panel" id="team">
         <div class="ph"><span class="pi"><svg class="ic"><use href="#i-users"/></svg></span><h3>Organizers</h3></div>
         <div class="people">
-          <div class="person"><span class="av" aria-hidden="true">FW</span><div><h4>Fangyijie Wang</h4><p>University College Dublin · Ireland</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">RM</span><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">JB</span><div><h4>Jieyun Bai</h4><p>Jinan University · China</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">KC</span><div><h4>Kathleen Curran</h4><p>University College Dublin · Ireland</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">KL</span><div><h4>Karim Lekadir</h4><p>University of Barcelona · Spain</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">MY</span><div><h4>Mohammad Yaqub</h4><p>MBZUAI · United Arab Emirates</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">DN</span><div><h4>Dong Ni</h4><p>Shenzhen University · China</p></div></div>
-          <div class="person"><span class="av" aria-hidden="true">SL</span><div><h4>Shuo Li</h4><p>Case Western Reserve University · USA</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/wang.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Fangyijie Wang</h4><p>University College Dublin · Ireland</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/medellin.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Rodrigo Medellín</h4><p>Universidad Autónoma de Querétaro · Mexico</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/bai.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Jieyun Bai</h4><p>Jinan University · China</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/curran.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Kathleen Curran</h4><p>University College Dublin · Ireland</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/lekadir.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Karim Lekadir</h4><p>University of Barcelona · Spain</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/yaqub.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Mohammad Yaqub</h4><p>MBZUAI · United Arab Emirates</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/ni.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Dong Ni</h4><p>Shenzhen University · China</p></div></div>
+          <div class="person"><img class="av ph-av" src="assets/people/li.jpg" alt="" width="64" height="64" loading="lazy"><div><h4>Shuo Li</h4><p>Case Western Reserve University · USA</p></div></div>
         </div>
         <div class="contrib"><h4>Contributors</h4><p>Tanya Akumu · Vien Ngoc Dang · Amelia Jiménez-Sánchez</p></div>
         <p class="prev">The organizers have run ultrasound challenges at MICCAI 2023–2025 and ISBI 2025–2026.</p>
